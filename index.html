@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Klinik Nyeri & Stroke — dr. Denis Harli Siregar, Sp.N</title>
-    <meta name="description" content="Klinik Nyeri dan Stroke di Binjai. Konsultasi saraf, terapi injeksi, dan pemeriksaan lanjutan oleh dr. Denis Harli Siregar, Sp.N.">
+    <title>Praktik dr. Denis Harli Siregar, Sp.N — Binjai</title>
+    <meta name="description" content="Praktik dr. Denis Harli Siregar, Sp.N di Binjai, Sumatera Utara. Konsultasi saraf untuk nyeri dan stroke. Jadwal Senin, Selasa, dan Kamis, pukul 19.30–21.00 WIB.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
@@ -56,14 +56,17 @@
         }
         .nav-brand {
             font-family: var(--serif);
-            font-size: 1.3rem;
+            font-size: 0.92rem;
             font-weight: 500;
             color: var(--white);
             text-decoration: none;
-            letter-spacing: 0.02em;
+            letter-spacing: 0.01em;
+            line-height: 1.2;
             position: relative;
             z-index: 1002;
-            flex-shrink: 0;
+            flex-shrink: 1;
+            min-width: 0;
+            max-width: calc(100% - 48px);
         }
         .nav-brand span { color: var(--gold); }
 
@@ -71,7 +74,7 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 2rem;
+            gap: clamp(1rem, 1.6vw, 2rem);
             list-style: none;
         }
         .nav-links a {
@@ -490,24 +493,20 @@
             margin-bottom: 1.25rem;
         }
         .layanan-price {
-            display: flex;
-            align-items: baseline;
-            gap: 0.4rem;
             padding-top: 1rem;
             border-top: 1px solid rgba(13,31,53,0.07);
+            font-size: 0.82rem;
+            line-height: 1.6;
+            color: var(--text-mid);
         }
-        .price-label {
-            font-size: 0.68rem;
-            color: var(--text-light);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
+        .layanan-price a,
+        .section-desc a {
+            color: var(--teal);
+            font-weight: 500;
+            text-decoration: none;
         }
-        .price-value {
-            font-family: var(--serif);
-            font-size: 1.4rem;
-            font-weight: 400;
-            color: var(--navy);
-        }
+        .layanan-price a:hover,
+        .section-desc a:hover { text-decoration: underline; }
 
         /* ─────────────────────────────────────────
            CTA CHAT
@@ -668,6 +667,21 @@
             border: 1px solid rgba(13,31,53,0.07);
         }
         .map-wrapper iframe { display: block; width: 100%; }
+        .lokasi-name {
+            font-family: var(--serif);
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            font-weight: 500;
+            color: var(--navy);
+            margin-top: 0.35rem;
+            line-height: 1.3;
+        }
+        .lokasi-address {
+            color: var(--text-dark);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin: 0.5rem auto 0;
+            max-width: 40rem;
+        }
 
         /* ─────────────────────────────────────────
            FOOTER
@@ -749,6 +763,7 @@
             .nav-overlay { display: none !important; }
             .nav-drawer { display: none !important; }
             .navbar { background: transparent; padding: 1.2rem 2rem; }
+            .nav-brand { font-size: 1.02rem; max-width: 20rem; flex-shrink: 0; }
 
             section { padding: 6rem 0; scroll-margin-top: 70px; }
             .container { padding: 0 2rem; }
@@ -847,6 +862,10 @@
             .nav-overlay.open { pointer-events: auto; }
             .nav-drawer { display: flex; }
         }
+
+        @media (max-width: 400px) {
+            .nav-brand { font-size: 0.78rem; }
+        }
     </style>
 </head>
 <body>
@@ -856,7 +875,7 @@
 
     <!-- NAVBAR -->
     <nav class="navbar" id="navbar">
-        <a href="#home" class="nav-brand">Klinik <span>Nyeri & Stroke</span></a>
+        <a href="#home" class="nav-brand">Praktik<br><span>dr. Denis Harli Siregar, Sp.N</span></a>
         <ul class="nav-links" id="navLinks">
             <li><a href="#home">Beranda</a></li>
             <li><a href="#layanan">Layanan</a></li>
@@ -887,19 +906,19 @@
 
         <!-- Mobile foto (shown below 960px) -->
         <img class="hero-img-mobile"
-             src="assets/images/Pain Neurology Clinic.png"
-             alt="dr. Denis Harli Siregar">
+             src="assets/images/Picsart_25-12-13_15-41-19-938.jpg"
+             alt="dr. Denis Harli Siregar, Sp.N">
 
         <!-- Teks -->
         <div class="hero-left">
             <p class="hero-eyebrow">Spesialis Saraf — Binjai, Sumatera Utara</p>
             <h1 class="hero-title">
-                Kesehatan Saraf<br>
-                yang <em>Tepat, Aman,</em><br>
-                & Terpercaya
+                Konsultasi Saraf<br>
+                untuk <em>Nyeri</em><br>
+                dan Stroke
             </h1>
             <p class="hero-subtitle">
-                Penanganan nyeri, stroke, dan gangguan saraf lainnya oleh dokter spesialis berpengalaman menggunakan teknologi diagnostik terkini.
+                Praktik dr. Denis Harli Siregar, Sp.N di Binjai. Konsultasi untuk nyeri, stroke, dan gangguan saraf lainnya.
             </p>
             <div class="hero-cta">
                 <a href="https://form.jotform.com/252691933669068" class="btn-primary-hero" target="_blank">Jadwalkan Konsultasi</a>
@@ -926,7 +945,7 @@
             <img src="assets/images/Picsart_25-12-13_15-41-19-938.jpg" alt="dr. Denis Harli Siregar">
             <div class="hero-badge">
                 <div class="hero-badge-top">USG</div>
-                <div class="hero-badge-sub">Diagnostik Modern</div>
+                <div class="hero-badge-sub">Pemeriksaan Penunjang</div>
             </div>
         </div>
     </section>
@@ -934,7 +953,7 @@
     <!-- INTRO STRIP -->
     <div class="intro-strip">
         <div class="intro-strip-inner">
-            <p class="intro-strip-text"><strong>Solusi kesehatan saraf Anda</strong> — kami hadir untuk membantu Anda kembali beraktivitas dengan nyaman.</p>
+            <p class="intro-strip-text"><strong>Senin, Selasa, dan Kamis</strong> — pukul 19.30–21.00 WIB. Slot janji pukul 19.30, 20.00, dan 20.30 WIB.</p>
             <a href="https://wa.me/628116975050" class="intro-strip-btn" target="_blank">Chat dengan Admin →</a>
         </div>
     </div>
@@ -945,23 +964,22 @@
     <section id="layanan">
         <div class="container">
             <div class="layanan-header">
-                <p class="section-label">Yang Kami Tawarkan</p>
-                <h2 class="section-title">Layanan Klinik Kami</h2>
-                <p class="section-desc">Setiap layanan dirancang untuk memberikan hasil terbaik dengan pendekatan medis yang terstandar dan pengalaman pasien yang nyaman.</p>
+                <p class="section-label">Jenis Layanan</p>
+                <h2 class="section-title">Layanan Kami</h2>
+                <p class="section-desc">Pemeriksaan awal, terapi injeksi, dan kontrol lanjutan. Untuk biaya, silakan tanyakan kepada admin melalui <a href="https://wa.me/628116975050" target="_blank">WhatsApp</a> atau saat mengisi <a href="https://form.jotform.com/252691933669068" target="_blank">formulir pendaftaran</a>.</p>
             </div>
             <div class="layanan-grid">
                 <div class="layanan-card reveal">
                     <div class="layanan-card-top">
                         <img src="assets/images/Stethoscope_128px.png" alt="Konsultasi">
-                        <span class="layanan-badge">Disarankan</span>
+                        <span class="layanan-badge">Langkah awal</span>
                     </div>
                     <div class="layanan-card-body">
                         <p class="layanan-type">Pemeriksaan Pertama</p>
                         <h3 class="layanan-title">Konsultasi Awal & Pemeriksaan</h3>
-                        <p class="layanan-desc">Pemeriksaan komprehensif menggunakan teknologi USG untuk penegakan diagnosis yang lebih akurat dan penentuan rencana terapi.</p>
+                        <p class="layanan-desc">Pemeriksaan pertama meliputi wawancara, pemeriksaan saraf, dan USG bila diperlukan, untuk membantu diagnosis dan menyusun rencana terapi.</p>
                         <div class="layanan-price">
-                            <span class="price-label">Mulai dari</span>
-                            <span class="price-value">Rp 500.000</span>
+                            Tanyakan biaya via <a href="https://wa.me/628116975050" target="_blank">WhatsApp admin</a> atau <a href="https://form.jotform.com/252691933669068" target="_blank">formulir pendaftaran</a>.
                         </div>
                     </div>
                 </div>
@@ -972,10 +990,9 @@
                     <div class="layanan-card-body">
                         <p class="layanan-type">Terapi Injeksi</p>
                         <h3 class="layanan-title">Injeksi Steroid / Prolotherapy</h3>
-                        <p class="layanan-desc">Terapi injeksi terarah untuk meredakan nyeri kronis, mempercepat pemulihan jaringan, dan meningkatkan kualitas hidup pasien.</p>
+                        <p class="layanan-desc">Injeksi steroid atau prolotherapy untuk keluhan nyeri, dilakukan bila ada indikasi setelah pemeriksaan.</p>
                         <div class="layanan-price">
-                            <span class="price-label">Mulai dari</span>
-                            <span class="price-value">Rp 1.200.000</span>
+                            Tanyakan biaya via <a href="https://wa.me/628116975050" target="_blank">WhatsApp admin</a> atau <a href="https://form.jotform.com/252691933669068" target="_blank">formulir pendaftaran</a>.
                         </div>
                     </div>
                 </div>
@@ -986,10 +1003,9 @@
                     <div class="layanan-card-body">
                         <p class="layanan-type">Pemantauan Berkala</p>
                         <h3 class="layanan-title">Kontrol & Evaluasi Lanjutan</h3>
-                        <p class="layanan-desc">Evaluasi progres terapi secara berkala untuk memastikan pemulihan optimal dan penyesuaian rencana pengobatan bila diperlukan.</p>
+                        <p class="layanan-desc">Kunjungan lanjutan untuk meninjau kondisi dan menyesuaikan rencana pengobatan bila diperlukan.</p>
                         <div class="layanan-price">
-                            <span class="price-label">Mulai dari</span>
-                            <span class="price-value">Rp 400.000</span>
+                            Tanyakan biaya via <a href="https://wa.me/628116975050" target="_blank">WhatsApp admin</a> atau <a href="https://form.jotform.com/252691933669068" target="_blank">formulir pendaftaran</a>.
                         </div>
                     </div>
                 </div>
@@ -1000,8 +1016,8 @@
     <!-- CTA CHAT -->
     <div class="cta-chat">
         <div class="cta-chat-inner">
-            <h2>Siap untuk <em>memulai pemulihan</em> Anda?</h2>
-            <p>Silakan hubungi admin kami untuk informasi lebih lanjut dan pendaftaran jadwal.</p>
+            <h2>Ingin <em>buat janji</em> konsultasi?</h2>
+            <p>Hubungi admin melalui WhatsApp untuk informasi biaya dan jadwal, atau daftar melalui formulir.</p>
             <a href="https://wa.me/628116975050" class="btn-wa" target="_blank">
                 <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                 Chat di WhatsApp
@@ -1020,10 +1036,10 @@
                 </div>
                 <div class="tentang-content reveal reveal-delay-1">
                     <p class="section-label">Profil Dokter</p>
-                    <h2 class="doctor-name">dr. Denis Harli Siregar,<br>M.Ked(Neu), Sp.N, FIN</h2>
+                    <h2 class="doctor-name">dr. Denis Harli Siregar,<br>M.Ked(Neu), Sp.N, FMIN</h2>
                     <p class="doctor-title">Dokter Spesialis Saraf</p>
                     <p class="doctor-desc">
-                        Dokter spesialis saraf dengan keahlian dalam penanganan nyeri kronis, stroke, dan berbagai gangguan neurologis. Pendekatan medis yang profesional, berbasis bukti ilmiah, dan berorientasi pada kenyamanan serta pemulihan optimal setiap pasien.
+                        Dokter spesialis saraf di Binjai. Konsultasi mencakup nyeri, stroke, dan gangguan neurologis lainnya. Pemeriksaan dan rencana terapi ditentukan sesuai kondisi masing-masing pasien.
                     </p>
                     <div class="jadwal-box">
                         <p class="jadwal-title">🗓 Jadwal Praktik</p>
@@ -1033,11 +1049,15 @@
                         </div>
                         <div class="jadwal-row">
                             <span class="jadwal-dot"></span>
-                            <span>Pukul <strong>19:30 – 21:00 WIB</strong></span>
+                            <span>Pukul <strong>19.30 – 21.00 WIB</strong></span>
                         </div>
                         <div class="jadwal-row">
                             <span class="jadwal-dot"></span>
-                            <span>Klinik Nyeri dan Stroke, Binjai</span>
+                            <span>Slot janji: <strong>19.30, 20.00, dan 20.30 WIB</strong></span>
+                        </div>
+                        <div class="jadwal-row">
+                            <span class="jadwal-dot"></span>
+                            <span>Praktik dr. Denis Harli Siregar, Sp.N</span>
                         </div>
                     </div>
                 </div>
@@ -1052,10 +1072,13 @@
         <div class="container">
             <div class="lokasi-header reveal">
                 <p class="section-label">Temukan Kami</p>
-                <h2 class="section-title">Lokasi Klinik</h2>
+                <h2 class="section-title">Lokasi Praktik</h2>
+                <p class="lokasi-name">Praktik dr. Denis Harli Siregar, Sp.N</p>
+                <p class="lokasi-address">Jl. Perintis Kemerdekaan No. 194A, Kebun Lada, Binjai Utara, Kota Binjai, Sumatera Utara</p>
             </div>
             <div class="map-wrapper reveal">
                 <iframe
+                    title="Peta lokasi Praktik dr. Denis Harli Siregar, Sp.N"
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3981.8114340921247!2d98.4921569!3d3.630492599999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30312b2b9813f967%3A0x3795dd298f58d6d9!2sKlinik%20Nyeri%20dan%20Stroke%20Denis%20Harli%20Siregar!5e0!3m2!1sen!2sid!4v1765611376008!5m2!1sen!2sid"
                     width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade">
@@ -1066,10 +1089,11 @@
 
     <!-- FOOTER -->
     <footer>
-        <p><strong>Klinik Nyeri dan Stroke Denis Harli Siregar</strong></p>
-        <p>dr. Denis Harli Siregar, M.Ked(Neu), Sp.N, FIN</p>
+        <p><strong>Praktik dr. Denis Harli Siregar, Sp.N</strong></p>
+        <p>dr. Denis Harli Siregar, M.Ked(Neu), Sp.N, FMIN</p>
+        <p>Jl. Perintis Kemerdekaan No. 194A, Kebun Lada, Binjai Utara, Kota Binjai, Sumatera Utara</p>
         <p style="margin-top:0.75rem;">Pertanyaan? <a href="https://wa.me/628116975050">Hubungi kami via WhatsApp</a></p>
-        <p style="margin-top:1rem; font-size:0.75rem; opacity:0.4;">© 2026 Klinik Nyeri dan Stroke. Semua hak dilindungi.</p>
+        <p style="margin-top:1rem; font-size:0.75rem; opacity:0.4;">© 2026 Praktik dr. Denis Harli Siregar, Sp.N. Semua hak dilindungi.</p>
     </footer>
 
     <!-- FAB WhatsApp -->
