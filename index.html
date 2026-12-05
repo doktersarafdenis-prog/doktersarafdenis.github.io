@@ -9,6 +9,70 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kapan praktik buka?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Senin, Selasa, dan Kamis pukul 19.30–21.00 WIB. Bila dokter sedang ke luar kota, admin akan menginformasikan melalui WhatsApp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah perlu membuat janji?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Anda boleh datang langsung, namun pasien yang sudah membuat janji akan didahulukan. Untuk membuat janji, chat admin melalui WhatsApp; slot tersedia pukul 19.30, 20.00, dan 20.30 WIB."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apa yang perlu dibawa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bila ada, bawa hasil lab, foto rontgen/CT/MRI, dan obat yang sedang atau pernah dikonsumsi. Bila tidak ada, tidak apa-apa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah menerima BPJS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Praktik ini melayani pasien umum dan tidak menerima BPJS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Berapa biaya konsultasi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Untuk informasi biaya, silakan tanyakan kepada admin melalui WhatsApp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah tersedia infus vitamin atau fisioterapi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Infus tidak tersedia. Bila memerlukan fisioterapi, pasien akan dirujuk ke sejawat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kapan admin membalas chat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Senin–Sabtu pukul 08.00–17.00 WIB."
+          }
+        }
+      ]
+    }
+    </script>
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -409,6 +473,60 @@
             flex-shrink: 0;
         }
 
+        #faq { background: var(--white); }
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            max-width: 46rem;
+            margin: 0 auto;
+        }
+        .faq-list details {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 0.15rem 1.15rem;
+        }
+        .faq-list summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--navy-700);
+            padding: 0.95rem 1.6rem 0.95rem 0;
+            list-style: none;
+            position: relative;
+        }
+        .faq-list summary::-webkit-details-marker { display: none; }
+        .faq-list summary::after {
+            content: "";
+            position: absolute;
+            right: 0.2rem;
+            top: 1.25rem;
+            width: 0.5rem;
+            height: 0.5rem;
+            border-right: 2px solid var(--navy-500);
+            border-bottom: 2px solid var(--navy-500);
+            transform: rotate(45deg);
+        }
+        .faq-list details[open] summary::after {
+            transform: rotate(-135deg);
+            top: 1.4rem;
+        }
+        .faq-list details p {
+            color: var(--text-2);
+            padding: 0 0 1rem;
+            max-width: 40rem;
+        }
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-top: 1.15rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .social-link svg { width: 22px; height: 22px; flex-shrink: 0; }
+        footer .social-link { margin-top: 0.35rem; color: var(--green-400); }
+
         #lokasi { background: var(--paper); }
         .lokasi-name {
             font-family: var(--serif);
@@ -423,6 +541,7 @@
             max-width: 36rem;
             margin: 0 auto;
         }
+        .lokasi-actions { margin-top: 1.25rem; }
         .map-wrapper {
             margin-top: 1.75rem;
             border-radius: 20px;
@@ -521,6 +640,7 @@
             <li><a href="#home">Beranda</a></li>
             <li><a href="#layanan">Layanan</a></li>
             <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#faq">FAQ</a></li>
             <li><a href="#lokasi">Lokasi</a></li>
             <li><a class="btn btn-solid" href="https://wa.me/628116975050" target="_blank" rel="noopener">Chat dengan admin</a></li>
         </ul>
@@ -533,6 +653,7 @@
         <li><a href="#home">Beranda</a></li>
         <li><a href="#layanan">Layanan</a></li>
         <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li><a href="#lokasi">Lokasi</a></li>
         <li><a class="btn btn-on-dark" href="https://wa.me/628116975050" target="_blank" rel="noopener">Chat dengan admin</a></li>
     </ul>
@@ -675,6 +796,49 @@
                         <div class="jadwal-row"><span class="jadwal-dot"></span><span>Slot janji: <strong>19.30, 20.00, dan 20.30 WIB</strong></span></div>
                         <div class="jadwal-row"><span class="jadwal-dot"></span><span>Praktik dr. Denis Harli Siregar, Sp.N</span></div>
                     </div>
+                    <a class="social-link" href="https://www.instagram.com/doktersarafdenis/" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+                        Instagram
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq">
+            <div class="container">
+                <div class="section-head center">
+                    <p class="kicker">Pertanyaan</p>
+                    <h2>Pertanyaan yang sering diajukan</h2>
+                </div>
+                <div class="faq-list">
+                    <details>
+                        <summary>Kapan praktik buka?</summary>
+                        <p>Senin, Selasa, dan Kamis pukul 19.30–21.00 WIB. Bila dokter sedang ke luar kota, admin akan menginformasikan melalui WhatsApp.</p>
+                    </details>
+                    <details>
+                        <summary>Apakah perlu membuat janji?</summary>
+                        <p>Anda boleh datang langsung, namun pasien yang sudah membuat janji akan didahulukan. Untuk membuat janji, chat admin melalui WhatsApp; slot tersedia pukul 19.30, 20.00, dan 20.30 WIB.</p>
+                    </details>
+                    <details>
+                        <summary>Apa yang perlu dibawa?</summary>
+                        <p>Bila ada, bawa hasil lab, foto rontgen/CT/MRI, dan obat yang sedang atau pernah dikonsumsi. Bila tidak ada, tidak apa-apa.</p>
+                    </details>
+                    <details>
+                        <summary>Apakah menerima BPJS?</summary>
+                        <p>Praktik ini melayani pasien umum dan tidak menerima BPJS.</p>
+                    </details>
+                    <details>
+                        <summary>Berapa biaya konsultasi?</summary>
+                        <p>Untuk informasi biaya, silakan tanyakan kepada admin melalui WhatsApp.</p>
+                    </details>
+                    <details>
+                        <summary>Apakah tersedia infus vitamin atau fisioterapi?</summary>
+                        <p>Infus tidak tersedia. Bila memerlukan fisioterapi, pasien akan dirujuk ke sejawat.</p>
+                    </details>
+                    <details>
+                        <summary>Kapan admin membalas chat?</summary>
+                        <p>Senin–Sabtu pukul 08.00–17.00 WIB.</p>
+                    </details>
                 </div>
             </div>
         </section>
@@ -686,6 +850,7 @@
                     <h2>Lokasi praktik</h2>
                     <p class="lokasi-name">Praktik dr. Denis Harli Siregar, Sp.N</p>
                     <p class="lokasi-address">Jl. Perintis Kemerdekaan No. 194A, Kebun Lada, Binjai Utara, Kota Binjai, Sumatera Utara</p>
+                    <p class="lokasi-actions"><a class="btn btn-solid" href="https://www.google.com/maps/search/?api=1&amp;query=Praktik%20dr.%20Denis%20Harli%20Siregar%20Sp.N%20Jl.%20Perintis%20Kemerdekaan%20No.%20194A%20Binjai" target="_blank" rel="noopener">Lihat di Google Maps &amp; ulasan</a></p>
                 </div>
                 <div class="map-wrapper">
                     <iframe
@@ -704,6 +869,10 @@
         <p class="footer-name">dr. Denis Harli Siregar, M.Ked(Neu), Sp.N, FMIN</p>
         <p>Jl. Perintis Kemerdekaan No. 194A, Kebun Lada, Binjai Utara, Kota Binjai, Sumatera Utara</p>
         <p>Pertanyaan? <a href="https://wa.me/628116975050">Hubungi kami melalui WhatsApp</a></p>
+        <p><a class="social-link" href="https://www.instagram.com/doktersarafdenis/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+            Instagram
+        </a></p>
         <p class="fine">© 2026 Praktik dr. Denis Harli Siregar, Sp.N. Semua hak dilindungi.</p>
     </footer>
 
