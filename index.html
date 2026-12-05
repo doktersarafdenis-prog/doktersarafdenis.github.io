@@ -51,7 +51,7 @@
           "name": "Berapa biaya konsultasi?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Untuk informasi biaya, silakan tanyakan kepada admin melalui WhatsApp."
+            "text": "Konsultasi pertama Rp500.000 (termasuk USG bila diperlukan) dan konsultasi kontrol Rp400.000. Tindakan injeksi dan obat dihitung terpisah bila diperlukan, dan perkiraan biayanya disampaikan sebelum diberikan."
           }
         },
         {
@@ -398,6 +398,23 @@
             color: var(--navy-900);
             font-size: 0.95rem;
         }
+        .biaya-card {
+            margin: 1.75rem auto 0;
+            max-width: 46rem;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 1.6rem 1.6rem 1.5rem;
+        }
+        .biaya-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 0.9rem;
+        }
+        .biaya-card p {
+            color: var(--navy-900);
+            margin-bottom: 0.75rem;
+        }
+        .biaya-card .btn { margin-top: 0.35rem; }
         .badge {
             align-self: flex-start;
             background: var(--green-100);
@@ -706,7 +723,7 @@
                 <div class="section-head center">
                     <p class="kicker">Jenis layanan</p>
                     <h2>Layanan kami</h2>
-                    <p>Pemeriksaan awal, terapi injeksi, dan kontrol lanjutan. Untuk biaya dan jadwal, silakan chat dengan admin melalui <a href="https://wa.me/628116975050" target="_blank" rel="noopener">WhatsApp</a>.</p>
+                    <p>Pemeriksaan awal, terapi injeksi, dan kontrol lanjutan. <a href="#biaya">Lihat rincian biaya di bawah</a>. Untuk jadwal, silakan chat dengan admin melalui <a href="https://wa.me/628116975050" target="_blank" rel="noopener">WhatsApp</a>.</p>
                     <p class="keluhan"><strong>Keluhan yang sering ditangani:</strong> nyeri punggung bawah, saraf kejepit, nyeri leher dan bahu, sakit kepala atau migrain, kesemutan dan kebas, serta stroke dan kontrol pasca-stroke.</p>
                 </div>
                 <div class="layanan-grid">
@@ -726,7 +743,7 @@
                         </div>
                         <h3>Konsultasi awal dan pemeriksaan</h3>
                         <p>Pemeriksaan pertama meliputi wawancara, pemeriksaan saraf, dan USG bila diperlukan, untuk membantu diagnosis dan menyusun rencana terapi Anda.</p>
-                        <p class="layanan-note">Tanyakan biaya dan jadwal kepada admin melalui <a href="https://wa.me/628116975050" target="_blank" rel="noopener">WhatsApp</a>.</p>
+                        <p class="layanan-note"><a href="#biaya">Lihat rincian biaya di bawah</a>. Untuk jadwal, chat admin melalui <a href="https://wa.me/628116975050" target="_blank" rel="noopener">WhatsApp</a>.</p>
                     </article>
                     <article class="layanan-card">
                         <div class="layanan-icon" aria-hidden="true">
@@ -742,7 +759,7 @@
                         <p class="layanan-type">Terapi injeksi</p>
                         <h3>Injeksi steroid atau prolotherapy</h3>
                         <p>Injeksi steroid atau prolotherapy untuk keluhan nyeri, bila sesuai hasil pemeriksaan.</p>
-                        <p class="layanan-note">Tanyakan biaya dan jadwal kepada admin melalui <a href="https://wa.me/628116975050" target="_blank" rel="noopener">WhatsApp</a>.</p>
+                        <p class="layanan-note"><a href="#biaya">Lihat rincian biaya di bawah</a>. Untuk jadwal, chat admin melalui <a href="https://wa.me/628116975050" target="_blank" rel="noopener">WhatsApp</a>.</p>
                     </article>
                     <article class="layanan-card">
                         <div class="layanan-icon" aria-hidden="true">
@@ -755,9 +772,18 @@
                         <p class="layanan-type">Pemantauan berkala</p>
                         <h3>Kontrol dan evaluasi lanjutan</h3>
                         <p>Kunjungan lanjutan untuk meninjau kondisi Anda dan menyesuaikan rencana pengobatan bila diperlukan.</p>
-                        <p class="layanan-note">Tanyakan biaya dan jadwal kepada admin melalui <a href="https://wa.me/628116975050" target="_blank" rel="noopener">WhatsApp</a>.</p>
+                        <p class="layanan-note"><a href="#biaya">Lihat rincian biaya di bawah</a>. Untuk jadwal, chat admin melalui <a href="https://wa.me/628116975050" target="_blank" rel="noopener">WhatsApp</a>.</p>
                     </article>
                 </div>
+                <article class="biaya-card" id="biaya">
+                    <h3>Biaya</h3>
+                    <p>Konsultasi pertama: <strong>Rp500.000</strong>, termasuk pemeriksaan USG bila diperlukan.</p>
+                    <p>Konsultasi kontrol: <strong>Rp400.000</strong>.</p>
+                    <p>Tindakan injeksi dan obat dihitung terpisah, hanya bila dokter menilai memang diperlukan. Perkiraan biayanya kami sampaikan sebelum tindakan atau obat diberikan.</p>
+                    <p>Setelah tindakan, Anda mendapat pendampingan tanya jawab via WhatsApp selama 10 hari.</p>
+                    <p>Hanya melayani pasien umum (tidak melayani BPJS).</p>
+                    <a class="btn btn-solid" href="https://wa.me/628116975050" target="_blank" rel="noopener">Chat dengan admin</a>
+                </article>
             </div>
         </section>
 
@@ -829,7 +855,7 @@
                     </details>
                     <details>
                         <summary>Berapa biaya konsultasi?</summary>
-                        <p>Untuk informasi biaya, silakan tanyakan kepada admin melalui WhatsApp.</p>
+                        <p>Konsultasi pertama Rp500.000 (termasuk USG bila diperlukan) dan konsultasi kontrol Rp400.000. Tindakan injeksi dan obat dihitung terpisah bila diperlukan, dan perkiraan biayanya disampaikan sebelum diberikan.</p>
                     </details>
                     <details>
                         <summary>Apakah tersedia infus vitamin atau fisioterapi?</summary>
