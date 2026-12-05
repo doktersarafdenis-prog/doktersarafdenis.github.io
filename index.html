@@ -5,1122 +5,707 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Praktik dr. Denis Harli Siregar, Sp.N — Binjai</title>
     <meta name="description" content="Praktik dr. Denis Harli Siregar, Sp.N di Binjai, Sumatera Utara. Konsultasi saraf untuk nyeri dan stroke. Jadwal Senin, Selasa, dan Kamis, pukul 19.30–21.00 WIB.">
+    <link rel="icon" href="assets/brand/ikon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --navy: #0d1f35;
-            --navy-mid: #162d47;
-            --teal: #2a7d6f;
-            --teal-light: #3a9b8a;
-            --gold: #c8a96e;
-            --gold-light: #e2c898;
-            --cream: #f7f4ef;
-            --white: #ffffff;
-            --text-dark: #1a2a3a;
-            --text-mid: #4a6070;
-            --text-light: #8a9eae;
-            --serif: 'Cormorant Garamond', Georgia, serif;
-            --sans: 'DM Sans', system-ui, sans-serif;
+            --paper: #FAF8F4;
+            --sand: #F1ECE3;
+            --white: #FFFFFF;
+            --navy-900: #13263E;
+            --navy-700: #1F3B5C;
+            --navy-500: #4A6585;
+            --navy-100: #E6EBF1;
+            --green-600: #2E6B5A;
+            --green-400: #5E9C8A;
+            --green-100: #E2EEE9;
+            --text-2: #566070;
+            --line: #DCD5C9;
+            --serif: "Source Serif 4", Georgia, serif;
+            --sans: "Source Sans 3", system-ui, sans-serif;
+            --header-h: 72px;
         }
+
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: var(--sans);
-            background: var(--cream);
-            color: var(--text-dark);
+            font-weight: 400;
+            background: var(--paper);
+            color: var(--navy-900);
+            line-height: 1.7;
             overflow-x: hidden;
-            width: 100%;
         }
 
-        /* ─────────────────────────────────────────
-           NAVBAR
-        ───────────────────────────────────────── */
+        img { max-width: 100%; display: block; }
+        a { color: var(--green-600); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+        strong { font-weight: 600; }
+        a:hover { text-decoration: underline; }
+        button { font-family: inherit; }
+
+        h1, h2, h3 {
+            font-family: var(--serif);
+            font-weight: 600;
+            color: var(--navy-700);
+            line-height: 1.2;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .kicker {
+            font-family: var(--sans);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--green-600);
+        }
+
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            min-height: 48px;
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.2;
+            text-decoration: none;
+            text-transform: none;
+            letter-spacing: 0;
+            cursor: pointer;
+        }
+        .btn:hover { text-decoration: none; }
+        .btn-solid { background: var(--green-600); color: var(--paper); }
+        .btn-solid:hover { background: var(--navy-700); color: var(--paper); }
+        .btn-ghost { background: transparent; color: var(--navy-900); border-color: var(--navy-700); }
+        .btn-ghost:hover { background: var(--sand); }
+        .btn-on-dark { background: var(--green-400); color: var(--navy-900); }
+        .btn-on-dark:hover { background: var(--paper); color: var(--navy-900); }
+        .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
         .navbar {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 1000;
-            padding: 1.2rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1002;
+            height: var(--header-h);
+            padding: 0 1.25rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            transition: background 0.4s ease, box-shadow 0.4s ease, padding 0.4s ease;
-        }
-        .navbar.scrolled {
-            background: rgba(13, 31, 53, 0.97);
-            backdrop-filter: blur(12px);
-            box-shadow: 0 2px 30px rgba(0,0,0,0.25);
-            padding: 0.8rem 2rem;
+            gap: 1rem;
+            background: var(--white);
+            border-bottom: 1px solid var(--line);
         }
         .nav-brand {
-            font-family: var(--serif);
-            font-size: 0.92rem;
-            font-weight: 500;
-            color: var(--white);
-            text-decoration: none;
-            letter-spacing: 0.01em;
-            line-height: 1.2;
-            position: relative;
-            z-index: 1002;
-            flex-shrink: 1;
-            min-width: 0;
-            max-width: calc(100% - 48px);
-        }
-        .nav-brand span { color: var(--gold); }
-
-        /* Desktop links */
-        .nav-links {
             display: flex;
             align-items: center;
-            gap: clamp(1rem, 1.6vw, 2rem);
+            min-width: 0;
+            text-decoration: none;
+        }
+        .nav-brand img { height: 36px; width: auto; }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 1.5rem;
             list-style: none;
         }
         .nav-links a {
-            color: rgba(255,255,255,0.8);
+            color: var(--navy-900);
             text-decoration: none;
-            font-size: 0.875rem;
-            font-weight: 400;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            transition: color 0.2s;
+            font-weight: 600;
+            font-size: 0.95rem;
         }
-        .nav-links a:hover { color: var(--gold); }
-        .btn-nav {
-            background: var(--gold) !important;
-            color: var(--navy) !important;
-            padding: 0.6rem 1.4rem !important;
-            border-radius: 2px;
-            font-weight: 500 !important;
-            font-size: 0.8rem !important;
-            letter-spacing: 0.08em !important;
-            text-transform: uppercase !important;
-            transition: background 0.2s !important;
-        }
-        .btn-nav:hover { background: var(--gold-light) !important; }
+        .nav-links a:hover { color: var(--green-600); }
+        .nav-links .btn { color: var(--paper); }
+        .nav-links .btn:hover { color: var(--paper); }
 
-        /* Hamburger — hidden on desktop */
         .nav-toggle {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 4px;
-            position: relative;
-            z-index: 1002;
-            width: 36px;
-            height: 36px;
+            width: 44px;
+            height: 44px;
+            border: 0;
+            background: transparent;
+            display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 5px;
+            cursor: pointer;
+            flex-shrink: 0;
         }
         .nav-toggle span {
             display: block;
             width: 22px;
             height: 2px;
-            background: white;
+            background: var(--navy-900);
             border-radius: 2px;
-            transition: transform 0.3s ease, opacity 0.3s ease, width 0.3s ease;
-            transform-origin: center;
+            transition: transform 0.25s ease, opacity 0.25s ease;
         }
         .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-        .nav-toggle.open span:nth-child(2) { opacity: 0; width: 0; }
+        .nav-toggle.open span:nth-child(2) { opacity: 0; }
         .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-        /* Overlay */
         .nav-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.5);
-            z-index: 999;
-            opacity: 0;
-            transition: opacity 0.3s ease;
+            background: rgba(19, 38, 62, 0.45);
+            z-index: 1000;
         }
-        .nav-overlay.open { opacity: 1; }
+        .nav-overlay.open { display: block; }
 
-        /* Drawer */
         .nav-drawer {
-            display: none;
             position: fixed;
-            top: 0; right: 0;
-            width: min(300px, 85vw);
-            height: 100dvh;
-            background: var(--navy);
+            top: var(--header-h);
+            right: 0;
             z-index: 1001;
+            width: min(320px, 100%);
+            height: calc(100dvh - var(--header-h));
+            background: var(--navy-900);
+            padding: 1.5rem 1.5rem 2rem;
+            display: flex;
             flex-direction: column;
-            padding: 5rem 2rem 2rem;
+            gap: 0.25rem;
+            list-style: none;
             transform: translateX(100%);
-            transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
-            box-shadow: -8px 0 40px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease;
         }
         .nav-drawer.open { transform: translateX(0); }
-        .nav-drawer li { list-style: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
-        .nav-drawer li:first-child { border-top: 1px solid rgba(255,255,255,0.07); }
         .nav-drawer a {
             display: block;
-            color: rgba(255,255,255,0.85);
+            color: var(--paper);
             text-decoration: none;
-            font-size: 1rem;
-            font-weight: 400;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            padding: 1.1rem 0;
-            transition: color 0.2s, padding-left 0.2s;
+            font-size: 1.125rem;
+            font-weight: 600;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid rgba(230, 235, 241, 0.18);
         }
-        .nav-drawer a:hover { color: var(--gold); padding-left: 0.5rem; }
-        .btn-nav-mobile {
-            display: block !important;
-            margin-top: 1.5rem;
-            background: var(--gold) !important;
-            color: var(--navy) !important;
-            text-align: center;
-            padding: 1rem !important;
-            border-radius: 3px;
-            font-weight: 600 !important;
-            font-size: 0.85rem !important;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            transition: background 0.2s;
-            border-top: none !important;
-        }
-        .btn-nav-mobile:hover { background: var(--gold-light) !important; }
-
-        /* ─────────────────────────────────────────
-           HERO — Mobile-first
-        ───────────────────────────────────────── */
-        #home {
-            background: var(--navy);
-            position: relative;
-            overflow: hidden;
+        .nav-drawer a:hover { color: var(--green-400); }
+        .nav-drawer .btn {
+            margin-top: 1.25rem;
             width: 100%;
+            color: var(--navy-900);
+            border-bottom: 0;
         }
+        .nav-drawer .btn:hover { color: var(--navy-900); }
 
-        .hero-img-mobile {
-            display: block;
-            width: 100%;
-            height: 55vw;
-            max-height: 360px;
-            object-fit: cover;
-            object-position: top center;
-            opacity: 0.85;
-        }
-
-        .hero-bg-pattern {
-            position: absolute;
-            inset: 0;
-            background-image: radial-gradient(circle at 20% 60%, rgba(42,125,111,0.15) 0%, transparent 50%),
-                              radial-gradient(circle at 80% 20%, rgba(200,169,110,0.08) 0%, transparent 40%);
-            pointer-events: none;
-        }
-        .hero-lines {
-            position: absolute;
-            inset: 0;
-            background-image: repeating-linear-gradient(
-                90deg,
-                rgba(255,255,255,0.02) 0px,
-                rgba(255,255,255,0.02) 1px,
-                transparent 1px,
-                transparent 80px
-            );
-            pointer-events: none;
-        }
-
-        .hero-left {
-            padding: 2.5rem 1.5rem 3.5rem;
-            position: relative;
-            z-index: 2;
-        }
-        .hero-eyebrow {
-            font-size: 0.7rem;
-            font-weight: 500;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 1.2rem;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-        .hero-eyebrow::before {
-            content: '';
-            display: block;
-            width: 1.5rem;
-            height: 1px;
-            background: var(--gold);
-            flex-shrink: 0;
+        .hero { padding: 3.5rem 0 4rem; background: var(--paper); }
+        .hero-grid { display: flex; flex-direction: column; gap: 2rem; }
+        .eyebrow {
+            margin-bottom: 0.9rem;
+            color: var(--green-600);
+            font-weight: 600;
         }
         .hero-title {
-            font-family: var(--serif);
-            font-size: clamp(2.2rem, 8vw, 4.5rem);
-            font-weight: 300;
-            color: var(--white);
-            line-height: 1.1;
-            margin-bottom: 1.2rem;
+            font-size: clamp(2.35rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
         }
-        .hero-title em { font-style: italic; color: var(--gold-light); }
-        .hero-subtitle {
-            color: rgba(255,255,255,0.6);
-            font-size: 0.95rem;
-            line-height: 1.75;
-            margin-bottom: 2rem;
-            font-weight: 300;
+        .hero-lead {
+            color: var(--text-2);
+            font-size: 1.05rem;
+            max-width: 38rem;
+            margin-bottom: 1.75rem;
         }
-        .hero-cta {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-        .btn-primary-hero {
-            display: block;
-            text-align: center;
-            background: var(--teal);
-            color: white;
-            padding: 1rem 2rem;
-            border-radius: 3px;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            letter-spacing: 0.04em;
-            transition: background 0.2s, box-shadow 0.2s;
-        }
-        .btn-primary-hero:hover { background: var(--teal-light); box-shadow: 0 6px 20px rgba(42,125,111,0.35); }
-        .btn-ghost-hero {
-            display: block;
-            text-align: center;
-            background: transparent;
-            color: rgba(255,255,255,0.75);
-            padding: 1rem 2rem;
-            border-radius: 3px;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 400;
-            letter-spacing: 0.04em;
-            border: 1px solid rgba(255,255,255,0.2);
-            transition: border-color 0.2s, color 0.2s;
-        }
-        .btn-ghost-hero:hover { border-color: var(--gold); color: var(--gold); }
-
+        .hero-cta { display: flex; flex-direction: column; gap: 0.75rem; }
         .hero-stats {
             display: flex;
-            gap: 1.5rem;
-            margin-top: 2.5rem;
-            padding-top: 1.75rem;
-            border-top: 1px solid rgba(255,255,255,0.08);
             flex-wrap: wrap;
+            gap: 1.5rem 2rem;
+            margin-top: 2.25rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--line);
         }
         .stat-num {
             font-family: var(--serif);
-            font-size: 1.8rem;
-            font-weight: 300;
-            color: var(--gold);
+            font-weight: 600;
+            font-size: 1.75rem;
+            color: var(--navy-700);
             line-height: 1;
         }
         .stat-label {
-            font-size: 0.7rem;
-            color: rgba(255,255,255,0.45);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-top: 0.2rem;
-        }
-
-        /* Desktop right panel — hidden on mobile */
-        .hero-right-desktop { display: none; }
-        .hero-badge { display: none; }
-
-        /* ─────────────────────────────────────────
-           SECTIONS COMMON
-        ───────────────────────────────────────── */
-        section { padding: 4rem 0; scroll-margin-top: 65px; width: 100%; }
-        .container { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem; width: 100%; }
-
-        .section-label {
+            margin-top: 0.35rem;
             font-size: 0.72rem;
-            font-weight: 500;
-            letter-spacing: 0.2em;
+            font-weight: 600;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: var(--teal);
-            margin-bottom: 0.6rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+            color: var(--text-2);
         }
-        .section-label::before {
-            content: '';
-            display: inline-block;
-            width: 1.5rem;
-            height: 1px;
-            background: var(--teal);
-            flex-shrink: 0;
+        .hero-photo {
+            margin: 0;
         }
-        .section-title {
-            font-family: var(--serif);
-            font-size: clamp(1.8rem, 5vw, 2.8rem);
-            font-weight: 400;
-            color: var(--navy);
-            line-height: 1.2;
-            margin-bottom: 0.75rem;
+        .hero-photo img,
+        .portrait img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: 20px;
         }
-        .section-desc {
-            color: var(--text-mid);
-            font-size: 0.95rem;
-            line-height: 1.8;
-            font-weight: 300;
+        .hero-photo figcaption {
+            margin-top: 0.75rem;
+            color: var(--text-2);
+            font-size: 0.9rem;
         }
 
-        /* ─────────────────────────────────────────
-           INTRO STRIP
-        ───────────────────────────────────────── */
-        .intro-strip { background: var(--teal); padding: 2rem 1.25rem; }
+        .intro-strip { background: var(--sand); padding: 2.5rem 0; }
         .intro-strip-inner {
-            max-width: 1140px;
-            margin: 0 auto;
             display: flex;
             flex-direction: column;
-            align-items: center;
             gap: 1.25rem;
-            text-align: center;
+            align-items: flex-start;
         }
-        .intro-strip-text {
-            font-family: var(--serif);
-            font-size: 1.3rem;
-            font-weight: 300;
-            color: white;
-            font-style: italic;
+        .intro-strip p {
+            font-size: 1.125rem;
+            color: var(--navy-900);
+            max-width: 40rem;
         }
-        .intro-strip-text strong { font-style: normal; font-weight: 500; }
-        .intro-strip-btn {
-            background: white;
-            color: var(--teal);
-            padding: 0.75rem 1.75rem;
-            border-radius: 3px;
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 500;
-            white-space: nowrap;
-            transition: background 0.2s;
-            flex-shrink: 0;
-        }
-        .intro-strip-btn:hover { background: var(--cream); }
 
-        /* ─────────────────────────────────────────
-           LAYANAN
-        ───────────────────────────────────────── */
-        #layanan { background: var(--cream); }
-        .layanan-header { text-align: center; margin-bottom: 2.5rem; }
-        .layanan-header .section-label { justify-content: center; }
+        section { padding: 4.5rem 0; }
+        .section-head { max-width: 40rem; margin-bottom: 2.25rem; }
+        .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+        .section-head .kicker { margin-bottom: 0.7rem; }
+        .section-head h2 { font-size: clamp(2rem, 5vw, 2.75rem); margin-bottom: 0.85rem; }
+        .section-head p { color: var(--text-2); font-size: 1.05rem; }
 
+        #layanan { background: var(--paper); }
         .layanan-grid {
             display: grid;
             grid-template-columns: 1fr;
             gap: 1.25rem;
         }
         .layanan-card {
-            background: white;
-            border-radius: 6px;
-            overflow: hidden;
-            box-shadow: 0 2px 16px rgba(13,31,53,0.07);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-        .layanan-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(13,31,53,0.12); }
-        .layanan-card-top {
-            background: var(--navy);
-            padding: 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 140px;
-            position: relative;
-            overflow: hidden;
-        }
-        .layanan-card-top::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at center, rgba(42,125,111,0.3), transparent 70%);
-        }
-        .layanan-card-top img {
-            width: 80px;
-            height: 80px;
-            object-fit: contain;
-            position: relative;
-            z-index: 1;
-            filter: brightness(0) invert(1) opacity(0.9);
-        }
-        .layanan-badge {
-            position: absolute;
-            top: 0.75rem; right: 0.75rem;
-            background: var(--gold);
-            color: var(--navy);
-            font-size: 0.62rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 0.2rem 0.55rem;
-            border-radius: 2px;
-        }
-        .layanan-card-body {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 10px;
             padding: 1.5rem;
-            flex: 1;
             display: flex;
             flex-direction: column;
+            gap: 0.7rem;
+        }
+        .layanan-icon {
+            width: 32px;
+            height: 32px;
+            color: var(--navy-500);
+        }
+        .layanan-icon svg { width: 32px; height: 32px; display: block; }
+        .layanan-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem 0.7rem;
         }
         .layanan-type {
-            font-size: 0.68rem;
-            font-weight: 500;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--teal);
-            margin-bottom: 0.4rem;
-        }
-        .layanan-title {
-            font-family: var(--serif);
-            font-size: 1.3rem;
-            font-weight: 500;
-            color: var(--navy);
-            margin-bottom: 0.6rem;
-            line-height: 1.3;
-        }
-        .layanan-desc {
-            font-size: 0.875rem;
-            color: var(--text-mid);
-            line-height: 1.7;
-            flex: 1;
-            margin-bottom: 1.25rem;
-        }
-        .layanan-price {
-            padding-top: 1rem;
-            border-top: 1px solid rgba(13,31,53,0.07);
-            font-size: 0.82rem;
-            line-height: 1.6;
-            color: var(--text-mid);
-        }
-        .layanan-price a,
-        .section-desc a {
-            color: var(--teal);
-            font-weight: 500;
-            text-decoration: none;
-        }
-        .layanan-price a:hover,
-        .section-desc a:hover { text-decoration: underline; }
-
-        /* ─────────────────────────────────────────
-           CTA CHAT
-        ───────────────────────────────────────── */
-        .cta-chat {
-            background: var(--navy);
-            padding: 4rem 1.25rem;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-        .cta-chat::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(ellipse at 50% 100%, rgba(42,125,111,0.25) 0%, transparent 65%);
-        }
-        .cta-chat-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
-        .cta-chat h2 {
-            font-family: var(--serif);
-            font-size: clamp(1.6rem, 5vw, 2.6rem);
-            font-weight: 300;
-            color: white;
-            margin-bottom: 0.75rem;
-        }
-        .cta-chat h2 em { font-style: italic; color: var(--gold-light); }
-        .cta-chat p {
-            color: rgba(255,255,255,0.55);
-            font-size: 0.9rem;
-            margin-bottom: 2rem;
-            font-weight: 300;
-        }
-        .btn-wa {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            background: #25D366;
-            color: white;
-            padding: 1rem 2rem;
-            border-radius: 3px;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            letter-spacing: 0.03em;
-            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-        }
-        .btn-wa:hover { background: #20b958; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.3); }
-        .btn-wa svg { width: 22px; height: 22px; fill: white; flex-shrink: 0; }
-
-        /* ─────────────────────────────────────────
-           TENTANG
-        ───────────────────────────────────────── */
-        #tentang { background: white; }
-        .tentang-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 2.5rem;
-        }
-        .tentang-img-wrap { position: relative; }
-        .tentang-img-wrap img {
-            width: 100%;
-            border-radius: 6px;
-            display: block;
-            box-shadow: 0 16px 48px rgba(13,31,53,0.12);
-            max-height: 420px;
-            object-fit: cover;
-            object-position: top center;
-        }
-        .tentang-img-badge {
-            position: absolute;
-            bottom: -1rem;
-            right: 0.5rem;
-            background: var(--navy);
-            color: white;
-            padding: 1rem 1.25rem;
-            border-radius: 4px;
-            border: 3px solid white;
-            text-align: center;
-        }
-        .tentang-img-badge-num {
-            font-family: var(--serif);
-            font-size: 1.8rem;
-            font-weight: 300;
-            color: var(--gold);
-            line-height: 1;
-        }
-        .tentang-img-badge-text {
-            font-size: 0.65rem;
-            color: rgba(255,255,255,0.6);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-top: 0.3rem;
-        }
-        .tentang-content { padding-bottom: 1rem; }
-        .doctor-name {
-            font-family: var(--serif);
-            font-size: clamp(1.5rem, 4vw, 1.9rem);
-            font-weight: 500;
-            color: var(--navy);
-            margin-bottom: 0.25rem;
-            line-height: 1.2;
-        }
-        .doctor-title {
-            font-size: 0.75rem;
-            color: var(--teal);
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            font-weight: 500;
-            margin-bottom: 1.25rem;
-        }
-        .doctor-desc {
-            color: var(--text-mid);
-            font-size: 0.9rem;
-            line-height: 1.85;
-            margin-bottom: 1.75rem;
-            font-weight: 300;
-        }
-        .jadwal-box {
-            background: var(--cream);
-            border-radius: 4px;
-            padding: 1.25rem;
-            border-left: 3px solid var(--teal);
-        }
-        .jadwal-title {
             font-size: 0.72rem;
             font-weight: 600;
             letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: var(--teal);
-            margin-bottom: 0.9rem;
+            color: var(--green-600);
         }
-        .jadwal-row {
+        .layanan-card h3 { font-size: 1.55rem; }
+        .layanan-card p { color: var(--text-2); }
+        .layanan-note {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--line);
+            color: var(--navy-900);
+            font-size: 0.95rem;
+        }
+        .badge {
+            align-self: flex-start;
+            background: var(--green-100);
+            color: var(--green-600);
+            border-radius: 10px;
+            padding: 0.2rem 0.55rem;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .cta-chat {
+            background: var(--navy-900);
+            padding: 4.5rem 1.25rem;
+            text-align: center;
+        }
+        .cta-chat h2 {
+            color: var(--paper);
+            font-size: clamp(2rem, 5vw, 2.75rem);
+            margin-bottom: 0.85rem;
+        }
+        .cta-chat p {
+            color: var(--navy-100);
+            max-width: 36rem;
+            margin: 0 auto 1.75rem;
+        }
+
+        #tentang { background: var(--sand); }
+        .tentang-grid { display: flex; flex-direction: column; gap: 2rem; }
+        .portrait img { height: 420px; background: var(--navy-100); }
+        .doctor-name { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0.7rem 0 0.4rem; }
+        .doctor-role {
+            color: var(--green-600);
+            font-weight: 600;
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .doctor-desc { color: var(--text-2); margin-bottom: 1.5rem; max-width: 38rem; }
+        .jadwal-box {
+            background: var(--green-100);
+            border-radius: 20px;
+            padding: 1.35rem 1.4rem;
+        }
+        .jadwal-title {
             display: flex;
             align-items: center;
+            gap: 0.5rem;
+            color: var(--green-600);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 0.9rem;
+        }
+        .jadwal-title svg { width: 24px; height: 24px; }
+        .jadwal-row {
+            display: flex;
             gap: 0.65rem;
-            margin-bottom: 0.55rem;
-            font-size: 0.875rem;
-            color: var(--text-dark);
+            align-items: flex-start;
+            margin-bottom: 0.45rem;
+            color: var(--navy-900);
         }
         .jadwal-row:last-child { margin-bottom: 0; }
         .jadwal-dot {
-            width: 6px; height: 6px;
+            width: 7px;
+            height: 7px;
+            margin-top: 0.55rem;
             border-radius: 50%;
-            background: var(--teal);
+            background: var(--green-600);
             flex-shrink: 0;
         }
 
-        /* ─────────────────────────────────────────
-           LOKASI
-        ───────────────────────────────────────── */
-        #lokasi { background: var(--cream); }
-        .lokasi-header { text-align: center; margin-bottom: 2rem; }
-        .lokasi-header .section-label { justify-content: center; }
-        .map-wrapper {
-            border-radius: 6px;
-            overflow: hidden;
-            box-shadow: 0 12px 40px rgba(13,31,53,0.12);
-            border: 1px solid rgba(13,31,53,0.07);
-        }
-        .map-wrapper iframe { display: block; width: 100%; }
+        #lokasi { background: var(--paper); }
         .lokasi-name {
             font-family: var(--serif);
-            font-size: clamp(1.25rem, 3vw, 1.5rem);
-            font-weight: 500;
-            color: var(--navy);
-            margin-top: 0.35rem;
-            line-height: 1.3;
+            font-weight: 600;
+            font-size: clamp(1.35rem, 3vw, 1.7rem);
+            color: var(--navy-700);
+            margin-bottom: 0.4rem;
         }
         .lokasi-address {
-            color: var(--text-dark);
-            font-size: 1rem;
-            line-height: 1.7;
-            margin: 0.5rem auto 0;
-            max-width: 40rem;
+            color: var(--navy-900);
+            font-size: 1.05rem;
+            max-width: 36rem;
+            margin: 0 auto;
         }
+        .map-wrapper {
+            margin-top: 1.75rem;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background: var(--sand);
+        }
+        .map-wrapper iframe { display: block; width: 100%; height: 380px; border: 0; }
 
-        /* ─────────────────────────────────────────
-           FOOTER
-        ───────────────────────────────────────── */
         footer {
-            background: var(--navy);
-            color: rgba(255,255,255,0.5);
+            background: var(--navy-900);
+            color: var(--navy-100);
             text-align: center;
-            padding: 2rem 1.25rem;
-            font-size: 0.8rem;
-            line-height: 1.8;
+            padding: 3rem 1.25rem 2.5rem;
         }
-        footer a { color: var(--gold); text-decoration: none; }
-        footer strong { color: rgba(255,255,255,0.8); }
+        .footer-logo {
+            width: min(420px, 100%);
+            height: auto;
+            margin: 0 auto 1.5rem;
+        }
+        footer p { margin-bottom: 0.35rem; }
+        footer .footer-name { color: var(--paper); font-weight: 600; }
+        footer a { color: var(--green-400); }
+        footer .fine {
+            margin-top: 1.25rem;
+            font-size: 0.85rem;
+            color: var(--navy-100);
+        }
 
-        /* ─────────────────────────────────────────
-           FAB WHATSAPP
-        ───────────────────────────────────────── */
         .fab-wa {
             position: fixed;
-            bottom: 1.5rem;
-            right: 1.5rem;
-            width: 52px;
-            height: 52px;
-            background: #25D366;
+            right: 1.25rem;
+            bottom: 1.25rem;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
+            background: var(--green-600);
+            color: var(--paper);
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 20px rgba(37,211,102,0.4);
             z-index: 998;
-            transition: transform 0.2s, box-shadow 0.2s;
-            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(19, 38, 62, 0.18);
         }
-        .fab-wa:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.5); }
-        .fab-wa svg { width: 28px; height: 28px; fill: white; }
-        .fab-wa-pulse {
-            position: absolute;
-            inset: -4px;
-            border-radius: 50%;
-            background: rgba(37,211,102,0.25);
-            animation: pulse 2.5s ease-in-out infinite;
-        }
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 0.7; }
-            50% { transform: scale(1.2); opacity: 0; }
+        .fab-wa:hover { background: var(--navy-700); text-decoration: none; }
+        .fab-wa svg { width: 28px; height: 28px; fill: currentColor; }
+
+        :focus-visible {
+            outline: 2px solid var(--green-600);
+            outline-offset: 3px;
         }
 
-        /* ─────────────────────────────────────────
-           ANIMATIONS
-        ───────────────────────────────────────── */
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-        .reveal.visible { opacity: 1; transform: none; }
-        .reveal-delay-1 { transition-delay: 0.1s; }
-        .reveal-delay-2 { transition-delay: 0.2s; }
-
-        /* ─────────────────────────────────────────
-           TABLET ≥ 600px
-        ───────────────────────────────────────── */
-        @media (min-width: 600px) {
-            .hero-left { padding: 3rem 2.5rem 4rem; }
-            .hero-cta { flex-direction: row; }
-            .btn-primary-hero, .btn-ghost-hero { display: inline-block; text-align: center; }
-            .intro-strip-inner { flex-direction: row; justify-content: space-between; text-align: left; }
-            .layanan-grid { grid-template-columns: repeat(2, 1fr); }
+        @media (min-width: 720px) {
+            .hero-cta { flex-direction: row; align-items: center; }
+            .intro-strip-inner { flex-direction: row; justify-content: space-between; align-items: center; }
+            .layanan-grid { grid-template-columns: 1fr 1fr; }
+            .hero-photo img { height: 420px; }
         }
 
-        /* ─────────────────────────────────────────
-           DESKTOP ≥ 960px
-        ───────────────────────────────────────── */
         @media (min-width: 960px) {
-            /* Restore desktop navbar */
-            .nav-links { display: flex !important; }
-            .nav-toggle { display: none !important; }
-            .nav-overlay { display: none !important; }
-            .nav-drawer { display: none !important; }
-            .navbar { background: transparent; padding: 1.2rem 2rem; }
-            .nav-brand { font-size: 1.02rem; max-width: 20rem; flex-shrink: 0; }
-
-            section { padding: 6rem 0; scroll-margin-top: 70px; }
+            :root { --header-h: 88px; }
             .container { padding: 0 2rem; }
-
-            /* Hero side-by-side */
-            #home {
+            .nav-toggle { display: none; }
+            .nav-links { display: flex; }
+            .nav-brand img { height: 44px; }
+            .navbar { padding: 0 2rem; }
+            .hero { padding: 5rem 0 5.5rem; }
+            .hero-grid {
                 display: grid;
-                grid-template-columns: 1fr 1fr;
-                min-height: 100vh;
-            }
-            .hero-img-mobile { display: none; }
-            .hero-left {
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                padding: 8rem 4rem 6rem 5rem;
-            }
-            .hero-cta { flex-direction: row; }
-            .hero-right-desktop {
-                display: block;
-                position: relative;
-                overflow: hidden;
-                background: var(--navy-mid);
-            }
-            .hero-right-desktop img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                object-position: top center;
-                opacity: 0.92;
-            }
-            .hero-right-desktop::after {
-                content: '';
-                position: absolute;
-                inset: 0;
-                background: linear-gradient(to right, var(--navy) 0%, transparent 35%),
-                            linear-gradient(to top, var(--navy) 0%, transparent 20%);
-            }
-            .hero-badge {
-                display: block;
-                position: absolute;
-                bottom: 3rem;
-                right: 2rem;
-                z-index: 10;
-                background: rgba(13,31,53,0.9);
-                backdrop-filter: blur(8px);
-                border: 1px solid rgba(200,169,110,0.3);
-                border-radius: 4px;
-                padding: 1rem 1.5rem;
-                text-align: center;
-            }
-            .hero-badge-top {
-                font-family: var(--serif);
-                font-size: 1.8rem;
-                font-weight: 300;
-                color: var(--gold);
-                line-height: 1;
-            }
-            .hero-badge-sub {
-                font-size: 0.7rem;
-                color: rgba(255,255,255,0.5);
-                text-transform: uppercase;
-                letter-spacing: 0.1em;
-                margin-top: 0.3rem;
-            }
-
-            /* Layanan 3 columns */
-            .layanan-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-
-            /* Intro strip */
-            .intro-strip { padding: 2.5rem 0; }
-
-            /* Tentang side-by-side */
-            .tentang-grid {
-                display: grid;
-                grid-template-columns: 1fr 1.2fr;
-                gap: 5rem;
+                grid-template-columns: 1.05fr 0.95fr;
+                gap: 4rem;
                 align-items: center;
             }
-            .tentang-img-wrap img { max-height: none; }
-            .tentang-img-badge { bottom: -1.5rem; right: -1.5rem; }
-        }
-
-        /* ─────────────────────────────────────────
-           MOBILE NAVBAR (< 960px)
-        ───────────────────────────────────────── */
-        @media (max-width: 959px) {
-            .navbar {
-                padding: 1rem 1.25rem;
-                background: rgba(13,31,53,0.92) !important;
-                backdrop-filter: blur(10px);
+            .hero-photo img { height: 520px; }
+            section { padding: 6rem 0; }
+            .layanan-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+            .tentang-grid {
+                display: grid;
+                grid-template-columns: 0.9fr 1.1fr;
+                gap: 4rem;
+                align-items: center;
             }
-            .nav-links { display: none; }
-            .nav-toggle { display: flex; }
-            .nav-overlay { display: block; pointer-events: none; }
-            .nav-overlay.open { pointer-events: auto; }
-            .nav-drawer { display: flex; }
-        }
-
-        @media (max-width: 400px) {
-            .nav-brand { font-size: 0.78rem; }
+            .portrait img { height: 560px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- OVERLAY (mobile) -->
     <div class="nav-overlay" id="navOverlay"></div>
 
-    <!-- NAVBAR -->
-    <nav class="navbar" id="navbar">
-        <a href="#home" class="nav-brand">Praktik<br><span>dr. Denis Harli Siregar, Sp.N</span></a>
+    <header class="navbar" id="navbar">
+        <a href="#home" class="nav-brand">
+            <img src="assets/brand/logo-lengkap.svg" alt="Praktik dr. Denis Harli Siregar, Sp.N">
+        </a>
         <ul class="nav-links" id="navLinks">
             <li><a href="#home">Beranda</a></li>
             <li><a href="#layanan">Layanan</a></li>
             <li><a href="#tentang">Tentang</a></li>
             <li><a href="#lokasi">Lokasi</a></li>
-            <li><a class="btn-nav" href="https://form.jotform.com/252691933669068" target="_blank">Daftar Sekarang</a></li>
+            <li><a class="btn btn-solid" href="https://form.jotform.com/252691933669068" target="_blank" rel="noopener">Daftar sekarang</a></li>
         </ul>
-        <button class="nav-toggle" id="navToggle" aria-label="Buka menu">
+        <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navDrawer">
             <span></span><span></span><span></span>
         </button>
-    </nav>
+    </header>
 
-    <!-- MOBILE DRAWER -->
     <ul class="nav-drawer" id="navDrawer">
         <li><a href="#home">Beranda</a></li>
         <li><a href="#layanan">Layanan</a></li>
         <li><a href="#tentang">Tentang</a></li>
         <li><a href="#lokasi">Lokasi</a></li>
-        <li><a class="btn-nav-mobile" href="https://form.jotform.com/252691933669068" target="_blank">Daftar Sekarang</a></li>
+        <li><a class="btn btn-on-dark" href="https://form.jotform.com/252691933669068" target="_blank" rel="noopener">Daftar sekarang</a></li>
     </ul>
 
-    <!-- ═══════════════════════════
-         HERO
-    ═══════════════════════════ -->
-    <section id="home">
-        <div class="hero-bg-pattern"></div>
-        <div class="hero-lines"></div>
-
-        <!-- Mobile foto (shown below 960px) -->
-        <img class="hero-img-mobile"
-             src="assets/images/Picsart_25-12-13_15-41-19-938.jpg"
-             alt="dr. Denis Harli Siregar, Sp.N">
-
-        <!-- Teks -->
-        <div class="hero-left">
-            <p class="hero-eyebrow">Spesialis Saraf — Binjai, Sumatera Utara</p>
-            <h1 class="hero-title">
-                Konsultasi Saraf<br>
-                untuk <em>Nyeri</em><br>
-                dan Stroke
-            </h1>
-            <p class="hero-subtitle">
-                Praktik dr. Denis Harli Siregar, Sp.N di Binjai. Konsultasi untuk nyeri, stroke, dan gangguan saraf lainnya.
-            </p>
-            <div class="hero-cta">
-                <a href="https://form.jotform.com/252691933669068" class="btn-primary-hero" target="_blank">Jadwalkan Konsultasi</a>
-                <a href="#layanan" class="btn-ghost-hero">Lihat Layanan</a>
-            </div>
-            <div class="hero-stats">
-                <div>
-                    <div class="stat-num">3+</div>
-                    <div class="stat-label">Layanan Utama</div>
-                </div>
-                <div>
-                    <div class="stat-num">3×</div>
-                    <div class="stat-label">Jadwal Per Minggu</div>
-                </div>
-                <div>
-                    <div class="stat-num">Sp.N</div>
-                    <div class="stat-label">Spesialis Saraf</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Desktop foto panel (shown ≥ 960px) -->
-        <div class="hero-right-desktop">
-            <img src="assets/images/Picsart_25-12-13_15-41-19-938.jpg" alt="dr. Denis Harli Siregar">
-            <div class="hero-badge">
-                <div class="hero-badge-top">USG</div>
-                <div class="hero-badge-sub">Pemeriksaan Penunjang</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- INTRO STRIP -->
-    <div class="intro-strip">
-        <div class="intro-strip-inner">
-            <p class="intro-strip-text"><strong>Senin, Selasa, dan Kamis</strong> — pukul 19.30–21.00 WIB. Slot janji pukul 19.30, 20.00, dan 20.30 WIB.</p>
-            <a href="https://wa.me/628116975050" class="intro-strip-btn" target="_blank">Chat dengan Admin →</a>
-        </div>
-    </div>
-
-    <!-- ═══════════════════════════
-         LAYANAN
-    ═══════════════════════════ -->
-    <section id="layanan">
-        <div class="container">
-            <div class="layanan-header">
-                <p class="section-label">Jenis Layanan</p>
-                <h2 class="section-title">Layanan Kami</h2>
-                <p class="section-desc">Pemeriksaan awal, terapi injeksi, dan kontrol lanjutan. Untuk biaya, silakan tanyakan kepada admin melalui <a href="https://wa.me/628116975050" target="_blank">WhatsApp</a> atau saat mengisi <a href="https://form.jotform.com/252691933669068" target="_blank">formulir pendaftaran</a>.</p>
-            </div>
-            <div class="layanan-grid">
-                <div class="layanan-card reveal">
-                    <div class="layanan-card-top">
-                        <img src="assets/images/Stethoscope_128px.png" alt="Konsultasi">
-                        <span class="layanan-badge">Langkah awal</span>
+    <main id="home">
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow">Spesialis saraf — Binjai, Sumatera Utara</p>
+                    <h1 class="hero-title">Konsultasi saraf untuk nyeri dan stroke</h1>
+                    <p class="hero-lead">Praktik dr. Denis Harli Siregar, Sp.N di Binjai. Anda dapat berkonsultasi untuk nyeri, stroke, dan gangguan saraf lainnya.</p>
+                    <div class="hero-cta">
+                        <a href="https://form.jotform.com/252691933669068" class="btn btn-solid" target="_blank" rel="noopener">Jadwalkan konsultasi</a>
+                        <a href="#layanan" class="btn btn-ghost">Lihat layanan</a>
                     </div>
-                    <div class="layanan-card-body">
-                        <p class="layanan-type">Pemeriksaan Pertama</p>
-                        <h3 class="layanan-title">Konsultasi Awal & Pemeriksaan</h3>
-                        <p class="layanan-desc">Pemeriksaan pertama meliputi wawancara, pemeriksaan saraf, dan USG bila diperlukan, untuk membantu diagnosis dan menyusun rencana terapi.</p>
-                        <div class="layanan-price">
-                            Tanyakan biaya via <a href="https://wa.me/628116975050" target="_blank">WhatsApp admin</a> atau <a href="https://form.jotform.com/252691933669068" target="_blank">formulir pendaftaran</a>.
+                    <div class="hero-stats">
+                        <div>
+                            <div class="stat-num">3+</div>
+                            <div class="stat-label">Layanan utama</div>
+                        </div>
+                        <div>
+                            <div class="stat-num">3×</div>
+                            <div class="stat-label">Jadwal per minggu</div>
+                        </div>
+                        <div>
+                            <div class="stat-num">Sp.N</div>
+                            <div class="stat-label">Spesialis saraf</div>
                         </div>
                     </div>
                 </div>
-                <div class="layanan-card reveal reveal-delay-1">
-                    <div class="layanan-card-top">
-                        <img src="assets/images/Insulin Pen_128px.png" alt="Injeksi">
-                    </div>
-                    <div class="layanan-card-body">
-                        <p class="layanan-type">Terapi Injeksi</p>
-                        <h3 class="layanan-title">Injeksi Steroid / Prolotherapy</h3>
-                        <p class="layanan-desc">Injeksi steroid atau prolotherapy untuk keluhan nyeri, dilakukan bila ada indikasi setelah pemeriksaan.</p>
-                        <div class="layanan-price">
-                            Tanyakan biaya via <a href="https://wa.me/628116975050" target="_blank">WhatsApp admin</a> atau <a href="https://form.jotform.com/252691933669068" target="_blank">formulir pendaftaran</a>.
-                        </div>
-                    </div>
-                </div>
-                <div class="layanan-card reveal reveal-delay-2">
-                    <div class="layanan-card-top">
-                        <img src="assets/images/refresh_128px.png" alt="Kontrol">
-                    </div>
-                    <div class="layanan-card-body">
-                        <p class="layanan-type">Pemantauan Berkala</p>
-                        <h3 class="layanan-title">Kontrol & Evaluasi Lanjutan</h3>
-                        <p class="layanan-desc">Kunjungan lanjutan untuk meninjau kondisi dan menyesuaikan rencana pengobatan bila diperlukan.</p>
-                        <div class="layanan-price">
-                            Tanyakan biaya via <a href="https://wa.me/628116975050" target="_blank">WhatsApp admin</a> atau <a href="https://form.jotform.com/252691933669068" target="_blank">formulir pendaftaran</a>.
-                        </div>
-                    </div>
-                </div>
+                <figure class="hero-photo">
+                    <img src="assets/images/Picsart_25-12-13_15-41-19-938.jpg" alt="dr. Denis Harli Siregar, Sp.N">
+                    <figcaption>Pemeriksaan penunjang: USG, bila diperlukan.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <div class="intro-strip">
+            <div class="container intro-strip-inner">
+                <p><strong>Senin, Selasa, dan Kamis</strong> — pukul 19.30–21.00 WIB. Slot janji pukul 19.30, 20.00, dan 20.30 WIB.</p>
+                <a href="https://wa.me/628116975050" class="btn btn-solid" target="_blank" rel="noopener">Chat dengan admin</a>
             </div>
         </div>
-    </section>
 
-    <!-- CTA CHAT -->
-    <div class="cta-chat">
-        <div class="cta-chat-inner">
-            <h2>Ingin <em>buat janji</em> konsultasi?</h2>
-            <p>Hubungi admin melalui WhatsApp untuk informasi biaya dan jadwal, atau daftar melalui formulir.</p>
-            <a href="https://wa.me/628116975050" class="btn-wa" target="_blank">
-                <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <section id="layanan">
+            <div class="container">
+                <div class="section-head center">
+                    <p class="kicker">Jenis layanan</p>
+                    <h2>Layanan kami</h2>
+                    <p>Pemeriksaan awal, terapi injeksi, dan kontrol lanjutan. Untuk biaya, silakan tanyakan kepada admin melalui <a href="https://wa.me/628116975050" target="_blank" rel="noopener">WhatsApp</a> atau saat Anda mengisi <a href="https://form.jotform.com/252691933669068" target="_blank" rel="noopener">formulir pendaftaran</a>.</p>
+                </div>
+                <div class="layanan-grid">
+                    <article class="layanan-card">
+                        <div class="layanan-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M11 2v2"/>
+                                <path d="M5 2v2"/>
+                                <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/>
+                                <path d="M8 15a6 6 0 0 0 12 0v-3"/>
+                                <circle cx="20" cy="10" r="2"/>
+                            </svg>
+                        </div>
+                        <div class="layanan-meta">
+                            <p class="layanan-type">Pemeriksaan pertama</p>
+                            <span class="badge">Langkah awal</span>
+                        </div>
+                        <h3>Konsultasi awal dan pemeriksaan</h3>
+                        <p>Pemeriksaan pertama meliputi wawancara, pemeriksaan saraf, dan USG bila diperlukan, untuk membantu diagnosis dan menyusun rencana terapi Anda.</p>
+                        <p class="layanan-note">Tanyakan biaya melalui <a href="https://wa.me/628116975050" target="_blank" rel="noopener">WhatsApp admin</a>, atau daftarkan kunjungan Anda lewat <a href="https://form.jotform.com/252691933669068" target="_blank" rel="noopener">formulir</a>.</p>
+                    </article>
+                    <article class="layanan-card">
+                        <div class="layanan-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m18 2 4 4"/>
+                                <path d="m17 7 3-3"/>
+                                <path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/>
+                                <path d="m9 11 4 4"/>
+                                <path d="m5 19-3 3"/>
+                                <path d="m14 4 6 6"/>
+                            </svg>
+                        </div>
+                        <p class="layanan-type">Terapi injeksi</p>
+                        <h3>Injeksi steroid atau prolotherapy</h3>
+                        <p>Injeksi steroid atau prolotherapy untuk keluhan nyeri, bila sesuai hasil pemeriksaan.</p>
+                        <p class="layanan-note">Tanyakan biaya melalui <a href="https://wa.me/628116975050" target="_blank" rel="noopener">WhatsApp admin</a>, atau daftarkan kunjungan Anda lewat <a href="https://form.jotform.com/252691933669068" target="_blank" rel="noopener">formulir</a>.</p>
+                    </article>
+                    <article class="layanan-card">
+                        <div class="layanan-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="8" height="4" x="8" y="2" rx="1"/>
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                                <path d="m9 14 2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <p class="layanan-type">Pemantauan berkala</p>
+                        <h3>Kontrol dan evaluasi lanjutan</h3>
+                        <p>Kunjungan lanjutan untuk meninjau kondisi Anda dan menyesuaikan rencana pengobatan bila diperlukan.</p>
+                        <p class="layanan-note">Tanyakan biaya melalui <a href="https://wa.me/628116975050" target="_blank" rel="noopener">WhatsApp admin</a>, atau daftarkan kunjungan Anda lewat <a href="https://form.jotform.com/252691933669068" target="_blank" rel="noopener">formulir</a>.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <div class="cta-chat">
+            <h2>Ingin buat janji konsultasi?</h2>
+            <p>Hubungi admin melalui WhatsApp untuk informasi biaya dan jadwal Anda, atau daftar melalui formulir.</p>
+            <a href="https://wa.me/628116975050" class="btn btn-on-dark" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                 Chat di WhatsApp
             </a>
         </div>
-    </div>
 
-    <!-- ═══════════════════════════
-         TENTANG
-    ═══════════════════════════ -->
-    <section id="tentang">
-        <div class="container">
-            <div class="tentang-grid">
-                <div class="tentang-img-wrap reveal">
-                    <img src="assets/images/Picsart_25-12-13_15-41-19-938.jpg" alt="dr. Denis Harli Siregar">
-                </div>
-                <div class="tentang-content reveal reveal-delay-1">
-                    <p class="section-label">Profil Dokter</p>
-                    <h2 class="doctor-name">dr. Denis Harli Siregar,<br>M.Ked(Neu), Sp.N, FMIN</h2>
-                    <p class="doctor-title">Dokter Spesialis Saraf</p>
-                    <p class="doctor-desc">
-                        Dokter spesialis saraf di Binjai. Konsultasi mencakup nyeri, stroke, dan gangguan neurologis lainnya. Pemeriksaan dan rencana terapi ditentukan sesuai kondisi masing-masing pasien.
-                    </p>
+        <section id="tentang">
+            <div class="container tentang-grid">
+                <figure class="portrait">
+                    <img src="assets/images/Picsart_25-12-13_15-41-19-938.jpg" alt="dr. Denis Harli Siregar, Sp.N">
+                </figure>
+                <div>
+                    <p class="kicker">Profil dokter</p>
+                    <h2 class="doctor-name">dr. Denis Harli Siregar, M.Ked(Neu), Sp.N, FMIN</h2>
+                    <p class="doctor-role">Dokter spesialis saraf</p>
+                    <p class="doctor-desc">Dokter spesialis saraf di Binjai. Konsultasi mencakup nyeri, stroke, dan gangguan neurologis lainnya. Pemeriksaan dan rencana terapi ditentukan sesuai kondisi Anda.</p>
                     <div class="jadwal-box">
-                        <p class="jadwal-title">🗓 Jadwal Praktik</p>
-                        <div class="jadwal-row">
-                            <span class="jadwal-dot"></span>
-                            <span><strong>Senin, Selasa, dan Kamis</strong></span>
-                        </div>
-                        <div class="jadwal-row">
-                            <span class="jadwal-dot"></span>
-                            <span>Pukul <strong>19.30 – 21.00 WIB</strong></span>
-                        </div>
-                        <div class="jadwal-row">
-                            <span class="jadwal-dot"></span>
-                            <span>Slot janji: <strong>19.30, 20.00, dan 20.30 WIB</strong></span>
-                        </div>
-                        <div class="jadwal-row">
-                            <span class="jadwal-dot"></span>
-                            <span>Praktik dr. Denis Harli Siregar, Sp.N</span>
-                        </div>
+                        <p class="jadwal-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect width="18" height="18" x="3" y="4" rx="2"/>
+                                <path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>
+                            </svg>
+                            Jadwal praktik
+                        </p>
+                        <div class="jadwal-row"><span class="jadwal-dot"></span><span><strong>Senin, Selasa, dan Kamis</strong></span></div>
+                        <div class="jadwal-row"><span class="jadwal-dot"></span><span>Pukul <strong>19.30 – 21.00 WIB</strong></span></div>
+                        <div class="jadwal-row"><span class="jadwal-dot"></span><span>Slot janji: <strong>19.30, 20.00, dan 20.30 WIB</strong></span></div>
+                        <div class="jadwal-row"><span class="jadwal-dot"></span><span>Praktik dr. Denis Harli Siregar, Sp.N</span></div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ═══════════════════════════
-         LOKASI
-    ═══════════════════════════ -->
-    <section id="lokasi">
-        <div class="container">
-            <div class="lokasi-header reveal">
-                <p class="section-label">Temukan Kami</p>
-                <h2 class="section-title">Lokasi Praktik</h2>
-                <p class="lokasi-name">Praktik dr. Denis Harli Siregar, Sp.N</p>
-                <p class="lokasi-address">Jl. Perintis Kemerdekaan No. 194A, Kebun Lada, Binjai Utara, Kota Binjai, Sumatera Utara</p>
+        <section id="lokasi">
+            <div class="container">
+                <div class="section-head center">
+                    <p class="kicker">Temukan kami</p>
+                    <h2>Lokasi praktik</h2>
+                    <p class="lokasi-name">Praktik dr. Denis Harli Siregar, Sp.N</p>
+                    <p class="lokasi-address">Jl. Perintis Kemerdekaan No. 194A, Kebun Lada, Binjai Utara, Kota Binjai, Sumatera Utara</p>
+                </div>
+                <div class="map-wrapper">
+                    <iframe
+                        title="Peta lokasi Praktik dr. Denis Harli Siregar, Sp.N"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3981.8114340921247!2d98.4921569!3d3.630492599999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30312b2b9813f967%3A0x3795dd298f58d6d9!2sKlinik%20Nyeri%20dan%20Stroke%20Denis%20Harli%20Siregar!5e0!3m2!1sen!2sid!4v1765611376008!5m2!1sen!2sid"
+                        width="100%" height="380" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
             </div>
-            <div class="map-wrapper reveal">
-                <iframe
-                    title="Peta lokasi Praktik dr. Denis Harli Siregar, Sp.N"
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3981.8114340921247!2d98.4921569!3d3.630492599999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30312b2b9813f967%3A0x3795dd298f58d6d9!2sKlinik%20Nyeri%20dan%20Stroke%20Denis%20Harli%20Siregar!5e0!3m2!1sen!2sid!4v1765611376008!5m2!1sen!2sid"
-                    width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
-            </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- FOOTER -->
     <footer>
-        <p><strong>Praktik dr. Denis Harli Siregar, Sp.N</strong></p>
-        <p>dr. Denis Harli Siregar, M.Ked(Neu), Sp.N, FMIN</p>
+        <img class="footer-logo" src="assets/brand/logo-lengkap-terbalik.svg" alt="Praktik dr. Denis Harli Siregar, Sp.N">
+        <p class="footer-name">dr. Denis Harli Siregar, M.Ked(Neu), Sp.N, FMIN</p>
         <p>Jl. Perintis Kemerdekaan No. 194A, Kebun Lada, Binjai Utara, Kota Binjai, Sumatera Utara</p>
-        <p style="margin-top:0.75rem;">Pertanyaan? <a href="https://wa.me/628116975050">Hubungi kami via WhatsApp</a></p>
-        <p style="margin-top:1rem; font-size:0.75rem; opacity:0.4;">© 2026 Praktik dr. Denis Harli Siregar, Sp.N. Semua hak dilindungi.</p>
+        <p>Pertanyaan? <a href="https://wa.me/628116975050">Hubungi kami melalui WhatsApp</a></p>
+        <p class="fine">© 2026 Praktik dr. Denis Harli Siregar, Sp.N. Semua hak dilindungi.</p>
     </footer>
 
-    <!-- FAB WhatsApp -->
-    <a href="https://wa.me/628116975050" class="fab-wa" target="_blank" aria-label="Chat WhatsApp">
-        <span class="fab-wa-pulse"></span>
-        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <a href="https://wa.me/628116975050" class="fab-wa" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
     </a>
 
     <script>
-        const navbar  = document.getElementById('navbar');
-        const toggle  = document.getElementById('navToggle');
-        const drawer  = document.getElementById('navDrawer');
+        const toggle = document.getElementById('navToggle');
+        const drawer = document.getElementById('navDrawer');
         const overlay = document.getElementById('navOverlay');
-
-        window.addEventListener('scroll', () => {
-            navbar.classList.toggle('scrolled', window.scrollY > 40);
-            closeDrawer();
-        }, { passive: true });
+        const navbar = document.getElementById('navbar');
 
         function openDrawer() {
             toggle.classList.add('open');
+            toggle.setAttribute('aria-expanded', 'true');
             drawer.classList.add('open');
             overlay.classList.add('open');
             document.body.style.overflow = 'hidden';
         }
         function closeDrawer() {
             toggle.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
             drawer.classList.remove('open');
             overlay.classList.remove('open');
             document.body.style.overflow = '';
@@ -1132,7 +717,7 @@
         overlay.addEventListener('click', closeDrawer);
 
         document.querySelectorAll('a[href^="#"]').forEach(a => {
-            a.addEventListener('click', function(e) {
+            a.addEventListener('click', function (e) {
                 const href = this.getAttribute('href');
                 closeDrawer();
                 if (href === '#' || href === '#home') {
@@ -1148,19 +733,6 @@
                 }
             });
         });
-
-        const ro = new IntersectionObserver((entries) => {
-            entries.forEach(e => {
-                if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); }
-            });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
-
-        const heroLeft = document.querySelector('.hero-left');
-        heroLeft.style.cssText = 'opacity:0;transform:translateY(20px)';
-        setTimeout(() => {
-            heroLeft.style.cssText = 'transition:opacity .9s ease,transform .9s ease;opacity:1;transform:none';
-        }, 150);
     </script>
 </body>
 </html>
