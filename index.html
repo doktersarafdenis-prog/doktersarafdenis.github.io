@@ -240,19 +240,26 @@
             text-transform: uppercase;
             color: var(--text-2);
         }
-        .hero-photo {
+        .hero-photo,
+        .portrait {
             margin: 0;
+            border-radius: 20px;
+            padding: 0.65rem;
         }
+        .hero-photo { background: var(--sand); }
+        .portrait { background: var(--paper); }
+        .hero-photo picture,
+        .portrait picture { display: block; }
         .hero-photo img,
         .portrait img {
             width: 100%;
-            height: 320px;
+            height: 360px;
             object-fit: cover;
-            object-position: top center;
+            object-position: center 24%;
             border-radius: 20px;
         }
         .hero-photo figcaption {
-            margin-top: 0.75rem;
+            margin: 0.75rem 0.35rem 0.2rem;
             color: var(--text-2);
             font-size: 0.9rem;
         }
@@ -350,7 +357,7 @@
 
         #tentang { background: var(--sand); }
         .tentang-grid { display: flex; flex-direction: column; gap: 2rem; }
-        .portrait img { height: 420px; background: var(--navy-100); }
+        .portrait img { height: 440px; }
         .doctor-name { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0.7rem 0 0.4rem; }
         .doctor-role {
             color: var(--green-600);
@@ -465,7 +472,7 @@
             .hero-cta { flex-direction: row; align-items: center; }
             .intro-strip-inner { flex-direction: row; justify-content: space-between; align-items: center; }
             .layanan-grid { grid-template-columns: 1fr 1fr; }
-            .hero-photo img { height: 420px; }
+            .hero-photo img { height: 460px; }
         }
 
         @media (min-width: 960px) {
@@ -482,7 +489,7 @@
                 gap: 4rem;
                 align-items: center;
             }
-            .hero-photo img { height: 520px; }
+            .hero-photo img { height: 560px; }
             section { padding: 6rem 0; }
             .layanan-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
             .tentang-grid {
@@ -491,7 +498,7 @@
                 gap: 4rem;
                 align-items: center;
             }
-            .portrait img { height: 560px; }
+            .portrait img { height: 600px; }
         }
     </style>
 </head>
@@ -550,7 +557,10 @@
                     </div>
                 </div>
                 <figure class="hero-photo">
-                    <img src="assets/images/Picsart_25-12-13_15-41-19-938.jpg" alt="dr. Denis Harli Siregar, Sp.N">
+                    <picture>
+                        <source type="image/webp" srcset="assets/foto/foto-hero-800.webp 800w" sizes="(min-width: 960px) 480px, calc(100vw - 3.5rem)">
+                        <img src="assets/foto/foto-hero-800.jpg" srcset="assets/foto/foto-hero-800.jpg 800w, assets/foto/foto-hero.jpg 1333w" sizes="(min-width: 960px) 480px, calc(100vw - 3.5rem)" width="1333" height="2000" alt="dr. Denis Harli Siregar, Sp.N" fetchpriority="high">
+                    </picture>
                     <figcaption>Pemeriksaan penunjang: USG, bila diperlukan.</figcaption>
                 </figure>
             </div>
@@ -634,7 +644,10 @@
         <section id="tentang">
             <div class="container tentang-grid">
                 <figure class="portrait">
-                    <img src="assets/images/Picsart_25-12-13_15-41-19-938.jpg" alt="dr. Denis Harli Siregar, Sp.N">
+                    <picture>
+                        <source type="image/webp" srcset="assets/foto/foto-profil-800.webp 800w" sizes="(min-width: 960px) 440px, calc(100vw - 3.5rem)">
+                        <img src="assets/foto/foto-profil-800.jpg" srcset="assets/foto/foto-profil-800.jpg 800w, assets/foto/foto-profil.jpg 1333w" sizes="(min-width: 960px) 440px, calc(100vw - 3.5rem)" width="1333" height="2000" alt="dr. Denis Harli Siregar, Sp.N" loading="lazy">
+                    </picture>
                 </figure>
                 <div>
                     <p class="kicker">Profil dokter</p>
