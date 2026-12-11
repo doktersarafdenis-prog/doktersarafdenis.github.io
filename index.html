@@ -395,7 +395,7 @@
             border-radius: 20px;
             padding: 0.65rem;
         }
-        .hero-photo { background: var(--sand); }
+        .hero-photo { background: var(--sand); order: -1; width: min(100%, 320px); margin-inline: auto; }
         .portrait { background: var(--paper); }
         .hero-photo picture,
         .portrait picture { display: block; }
@@ -411,6 +411,59 @@
             margin: 0.75rem 0.35rem 0.2rem;
             color: var(--text-2);
             font-size: 0.9rem;
+        }
+
+        #alur { background: var(--paper); }
+        .alur-layout { display: block; }
+        .alur-steps {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            max-width: 40rem;
+            counter-reset: alur;
+        }
+        .alur-steps li {
+            display: flex;
+            gap: 0.85rem;
+            align-items: flex-start;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 1rem 1.15rem;
+            color: var(--navy-900);
+        }
+        .alur-steps li::before {
+            counter-increment: alur;
+            content: counter(alur);
+            flex-shrink: 0;
+            width: 1.75rem;
+            height: 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: var(--green-100);
+            color: var(--green-600);
+            font-weight: 600;
+            font-size: 0.95rem;
+            line-height: 1;
+            margin-top: 0.15rem;
+        }
+        .alur-steps li p { color: var(--navy-900); }
+        .alur-photo:empty { display: none; }
+        .alur-photo:not(:empty) {
+            margin: 1.5rem 0 0;
+            border-radius: 20px;
+            padding: 0.65rem;
+            background: var(--sand);
+        }
+        .alur-photo:not(:empty) img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            object-position: center 24%;
+            border-radius: 20px;
         }
 
         .intro-strip { background: var(--sand); padding: 2.5rem 0; }
@@ -705,7 +758,6 @@
             .hero-cta { flex-direction: row; align-items: center; }
             .intro-strip-inner { flex-direction: row; justify-content: space-between; align-items: center; }
             .layanan-grid { grid-template-columns: 1fr 1fr; }
-            .hero-photo img { height: 460px; }
         }
 
         @media (min-width: 960px) {
@@ -722,7 +774,15 @@
                 gap: 4rem;
                 align-items: center;
             }
+            .hero-photo { order: 0; width: auto; margin-inline: 0; }
             .hero-photo img { height: 560px; }
+            .alur-layout:has(.alur-photo:not(:empty)) {
+                display: grid;
+                grid-template-columns: 1.1fr 0.9fr;
+                gap: 4rem;
+                align-items: center;
+            }
+            .alur-layout:has(.alur-photo:not(:empty)) .alur-photo { margin-top: 0; }
             section { padding: 6rem 0; }
             .layanan-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
             .tentang-grid {
@@ -769,18 +829,12 @@
         <section class="hero">
             <div class="container hero-grid">
                 <div class="hero-copy">
-                    <p class="eyebrow">Spesialis saraf — Binjai, Sumatera Utara</p>
-                    <h1 class="hero-title">Konsultasi saraf untuk nyeri dan stroke</h1>
-                    <p class="hero-lead">Praktik dr. Denis Harli Siregar, Sp.N di Binjai. Anda dapat berkonsultasi untuk nyeri, stroke, dan gangguan saraf lainnya.</p>
+                    <p class="eyebrow">Praktik saraf malam · Binjai</p>
+                    <h1 class="hero-title">Pemeriksaan saraf yang teliti, sampai jelas sumber keluhannya.</h1>
+                    <p class="hero-lead">Pasien per malam dibatasi, ruang periksa tertutup. Diperiksa langsung oleh dokter, dengan USG bila diperlukan.</p>
                     <div class="hero-cta">
                         <a href="https://wa.me/628116975050?text=Halo%20admin%2C%20saya%20ingin%20membuat%20janji.%0ANama%3A%0AKeluhan%20utama%3A%0ASudah%20berapa%20lama%3A%0ADomisili%20%28kota%2Fkecamatan%29%3A%0ATahu%20praktik%20ini%20dari%3A%20%28Instagram%20%2F%20Google%20%2F%20teman-keluarga%20%2F%20rujukan%20dokter%20%2F%20lainnya%29%0APilihan%20hari%3A%20Senin%20%2F%20Selasa%20%2F%20Kamis" class="btn btn-solid" target="_blank" rel="noopener">Chat dengan admin</a>
                         <a href="#layanan" class="btn btn-ghost">Lihat layanan</a>
-                    </div>
-                    <div class="hero-stats">
-                        <div>
-                            <div class="stat-num">Sp.N</div>
-                            <div class="stat-label">Spesialis saraf</div>
-                        </div>
                     </div>
                 </div>
                 <figure class="hero-photo">
@@ -788,7 +842,7 @@
                         <source type="image/webp" srcset="assets/foto/foto-hero-800.webp 800w" sizes="(min-width: 960px) 480px, calc(100vw - 3.5rem)">
                         <img src="assets/foto/foto-hero-800.jpg" srcset="assets/foto/foto-hero-800.jpg 800w, assets/foto/foto-hero.jpg 1333w" sizes="(min-width: 960px) 480px, calc(100vw - 3.5rem)" width="1333" height="2000" alt="dr. Denis Harli Siregar, Sp.N, dokter spesialis saraf di Binjai" fetchpriority="high">
                     </picture>
-                    <figcaption>Pemeriksaan penunjang: USG, bila diperlukan.</figcaption>
+                    <figcaption>dr. Denis Harli Siregar, Sp.N</figcaption>
                 </figure>
             </div>
         </section>
@@ -799,6 +853,23 @@
                 <a href="https://wa.me/628116975050?text=Halo%20admin%2C%20saya%20ingin%20membuat%20janji.%0ANama%3A%0AKeluhan%20utama%3A%0ASudah%20berapa%20lama%3A%0ADomisili%20%28kota%2Fkecamatan%29%3A%0ATahu%20praktik%20ini%20dari%3A%20%28Instagram%20%2F%20Google%20%2F%20teman-keluarga%20%2F%20rujukan%20dokter%20%2F%20lainnya%29%0APilihan%20hari%3A%20Senin%20%2F%20Selasa%20%2F%20Kamis" class="btn btn-solid" target="_blank" rel="noopener">Chat dengan admin</a>
             </div>
         </div>
+
+        <section id="alur">
+            <div class="container alur-layout">
+                <div>
+                    <div class="section-head">
+                        <h2>Alur pemeriksaan</h2>
+                    </div>
+                    <ol class="alur-steps">
+                        <li><p><strong>Wawancara</strong> — riwayat keluhan, pengobatan sebelumnya, dan hasil pemeriksaan yang Anda bawa.</p></li>
+                        <li><p><strong>Pemeriksaan saraf</strong> — dilakukan langsung oleh dokter.</p></li>
+                        <li><p><strong>USG bila diperlukan</strong> — untuk melihat saraf, otot, atau sendi yang dicurigai.</p></li>
+                        <li><p><strong>Rencana dijelaskan</strong> — diagnosis kerja, pilihan terapi, dan biayanya disampaikan sebelum terapi dimulai.</p></li>
+                    </ol>
+                </div>
+                <figure class="alur-photo"></figure>
+            </div>
+        </section>
 
         <section id="layanan">
             <div class="container">
@@ -825,7 +896,6 @@
                         </div>
                         <h3>Konsultasi awal dan pemeriksaan</h3>
                         <p>Pemeriksaan pertama meliputi wawancara, pemeriksaan saraf, dan USG bila diperlukan, untuk membantu diagnosis dan menyusun rencana terapi Anda.</p>
-                        <p class="layanan-note"><a href="#biaya">Lihat rincian biaya di bawah</a>. Untuk jadwal, chat admin melalui <a href="https://wa.me/628116975050?text=Halo%20admin%2C%20saya%20ingin%20membuat%20janji.%0ANama%3A%0AKeluhan%20utama%3A%0ASudah%20berapa%20lama%3A%0ADomisili%20%28kota%2Fkecamatan%29%3A%0ATahu%20praktik%20ini%20dari%3A%20%28Instagram%20%2F%20Google%20%2F%20teman-keluarga%20%2F%20rujukan%20dokter%20%2F%20lainnya%29%0APilihan%20hari%3A%20Senin%20%2F%20Selasa%20%2F%20Kamis" target="_blank" rel="noopener">WhatsApp</a>.</p>
                     </article>
                     <article class="layanan-card">
                         <div class="layanan-icon" aria-hidden="true">
@@ -841,7 +911,6 @@
                         <p class="layanan-type">Terapi injeksi</p>
                         <h3>Injeksi steroid atau prolotherapy</h3>
                         <p>Injeksi steroid atau prolotherapy untuk keluhan nyeri, bila sesuai hasil pemeriksaan.</p>
-                        <p class="layanan-note"><a href="#biaya">Lihat rincian biaya di bawah</a>. Untuk jadwal, chat admin melalui <a href="https://wa.me/628116975050?text=Halo%20admin%2C%20saya%20ingin%20membuat%20janji.%0ANama%3A%0AKeluhan%20utama%3A%0ASudah%20berapa%20lama%3A%0ADomisili%20%28kota%2Fkecamatan%29%3A%0ATahu%20praktik%20ini%20dari%3A%20%28Instagram%20%2F%20Google%20%2F%20teman-keluarga%20%2F%20rujukan%20dokter%20%2F%20lainnya%29%0APilihan%20hari%3A%20Senin%20%2F%20Selasa%20%2F%20Kamis" target="_blank" rel="noopener">WhatsApp</a>.</p>
                     </article>
                     <article class="layanan-card">
                         <div class="layanan-icon" aria-hidden="true">
@@ -854,7 +923,6 @@
                         <p class="layanan-type">Pemantauan berkala</p>
                         <h3>Kontrol dan evaluasi lanjutan</h3>
                         <p>Kunjungan lanjutan untuk meninjau kondisi Anda dan menyesuaikan rencana pengobatan bila diperlukan.</p>
-                        <p class="layanan-note"><a href="#biaya">Lihat rincian biaya di bawah</a>. Untuk jadwal, chat admin melalui <a href="https://wa.me/628116975050?text=Halo%20admin%2C%20saya%20ingin%20membuat%20janji.%0ANama%3A%0AKeluhan%20utama%3A%0ASudah%20berapa%20lama%3A%0ADomisili%20%28kota%2Fkecamatan%29%3A%0ATahu%20praktik%20ini%20dari%3A%20%28Instagram%20%2F%20Google%20%2F%20teman-keluarga%20%2F%20rujukan%20dokter%20%2F%20lainnya%29%0APilihan%20hari%3A%20Senin%20%2F%20Selasa%20%2F%20Kamis" target="_blank" rel="noopener">WhatsApp</a>.</p>
                     </article>
                 </div>
                 <article class="biaya-card" id="biaya">
@@ -893,19 +961,7 @@
                     <p class="kicker">Profil dokter</p>
                     <h2 class="doctor-name">dr. Denis Harli Siregar, M.Ked(Neu), Sp.N, FMIN</h2>
                     <p class="doctor-role">Dokter spesialis saraf</p>
-                    <p class="doctor-desc">Dokter spesialis saraf di Binjai. Konsultasi mencakup nyeri, stroke, dan gangguan neurologis lainnya. Pemeriksaan dan rencana terapi ditentukan sesuai kondisi Anda.</p>
-                    <div class="jadwal-box">
-                        <p class="jadwal-title">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect width="18" height="18" x="3" y="4" rx="2"/>
-                                <path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>
-                            </svg>
-                            Jadwal praktik
-                        </p>
-                        <div class="jadwal-row"><span class="jadwal-dot"></span><span><strong>Selasa &amp; Kamis</strong>, 19.30–21.00 WIB. Bisa datang langsung, tapi pasien yang sudah membuat janji dilayani lebih dulu.</span></div>
-                        <div class="jadwal-row"><span class="jadwal-dot"></span><span><strong>Senin:</strong> hanya dengan janji. Konfirmasi via WhatsApp paling lambat Senin pukul 12.00 WIB.</span></div>
-                        <div class="jadwal-row"><span class="jadwal-dot"></span><span><strong>Slot:</strong> 19.30 / 20.00 / 20.30.</span></div>
-                    </div>
+                    <p class="doctor-desc">Dokter spesialis saraf dengan pendidikan lanjutan (fellowship) di bidang intervensi nyeri. Fokus praktik: nyeri pada saraf, otot, dan sendi, serta perawatan setelah stroke. Tindakan injeksi dilakukan dengan panduan USG sehingga jarum diarahkan ke sasaran yang dituju.</p>
                     <a class="social-link" href="https://www.instagram.com/doktersarafdenis/" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
                         Instagram
@@ -919,9 +975,7 @@
                 <div class="section-head">
                     <p class="kicker">Kunjungan</p>
                     <h2>Sebelum Anda datang</h2>
-                    <p>Selasa &amp; Kamis, 19.30–21.00 WIB. Bisa datang langsung, tapi pasien yang sudah membuat janji dilayani lebih dulu. Senin: hanya dengan janji. Konfirmasi via WhatsApp paling lambat Senin pukul 12.00 WIB. Slot: 19.30 / 20.00 / 20.30. Untuk membuat janji, chat admin melalui <a href="https://wa.me/628116975050?text=Halo%20admin%2C%20saya%20ingin%20membuat%20janji.%0ANama%3A%0AKeluhan%20utama%3A%0ASudah%20berapa%20lama%3A%0ADomisili%20%28kota%2Fkecamatan%29%3A%0ATahu%20praktik%20ini%20dari%3A%20%28Instagram%20%2F%20Google%20%2F%20teman-keluarga%20%2F%20rujukan%20dokter%20%2F%20lainnya%29%0APilihan%20hari%3A%20Senin%20%2F%20Selasa%20%2F%20Kamis" target="_blank" rel="noopener">WhatsApp</a>.</p>
                     <p>Bila ada, bawa hasil lab, foto rontgen, CT, atau MRI, serta obat yang sedang atau pernah dikonsumsi. Bila tidak ada, Anda tetap dapat berkonsultasi.</p>
-                    <p>Konsultasi awal Rp500.000 (termasuk USG bila diperlukan). Konsultasi lanjutan Rp400.000. Injeksi dengan panduan USG Rp1.200.000 per tindakan, sudah termasuk konsultasi, obat injeksi, dan alat habis pakai. Pada kunjungan dengan injeksi, tidak ada biaya konsultasi tambahan. Tidak semua pasien memerlukan injeksi. Injeksi hanya dilakukan bila hasil pemeriksaan mendukung, dan biayanya dijelaskan sebelum tindakan. Obat minum dihitung terpisah sesuai resep.</p>
                     <p>Praktik ini melayani pasien umum dan tidak menerima BPJS. Admin membalas chat Senin–Sabtu pukul 08.00–17.00 WIB.</p>
                 </div>
             </div>
