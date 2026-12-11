@@ -632,6 +632,28 @@
 
         #sebelum-datang { background: var(--paper); }
         #sebelum-datang .section-head p + p { margin-top: 0.9rem; }
+        #artikel { background: var(--sand); }
+        .artikel-home {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            max-width: 46rem;
+        }
+        .artikel-home a {
+            display: block;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 1rem 1.15rem;
+            color: var(--navy-700);
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: 1.25rem;
+            line-height: 1.35;
+            text-decoration: none;
+        }
+        .artikel-home a:hover { color: var(--green-600); }
         #faq { background: var(--white); }
         .faq-list {
             display: flex;
@@ -807,6 +829,7 @@
             <li><a href="#home">Beranda</a></li>
             <li><a href="#layanan">Layanan</a></li>
             <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#artikel">Artikel</a></li>
             <li><a href="#faq">FAQ</a></li>
             <li><a href="#lokasi">Lokasi</a></li>
             <li><a class="btn btn-solid" href="https://wa.me/628116975050?text=Halo%20admin%2C%20saya%20ingin%20membuat%20janji.%0ANama%3A%0AKeluhan%20utama%3A%0ASudah%20berapa%20lama%3A%0ADomisili%20%28kota%2Fkecamatan%29%3A%0ATahu%20praktik%20ini%20dari%3A%20%28Instagram%20%2F%20Google%20%2F%20teman-keluarga%20%2F%20rujukan%20dokter%20%2F%20lainnya%29%0APilihan%20hari%3A%20Senin%20%2F%20Selasa%20%2F%20Kamis" target="_blank" rel="noopener">Chat dengan admin</a></li>
@@ -820,6 +843,7 @@
         <li><a href="#home">Beranda</a></li>
         <li><a href="#layanan">Layanan</a></li>
         <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#artikel">Artikel</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#lokasi">Lokasi</a></li>
         <li><a class="btn btn-on-dark" href="https://wa.me/628116975050?text=Halo%20admin%2C%20saya%20ingin%20membuat%20janji.%0ANama%3A%0AKeluhan%20utama%3A%0ASudah%20berapa%20lama%3A%0ADomisili%20%28kota%2Fkecamatan%29%3A%0ATahu%20praktik%20ini%20dari%3A%20%28Instagram%20%2F%20Google%20%2F%20teman-keluarga%20%2F%20rujukan%20dokter%20%2F%20lainnya%29%0APilihan%20hari%3A%20Senin%20%2F%20Selasa%20%2F%20Kamis" target="_blank" rel="noopener">Chat dengan admin</a></li>
@@ -978,6 +1002,19 @@
                     <p>Bila ada, bawa hasil lab, foto rontgen, CT, atau MRI, serta obat yang sedang atau pernah dikonsumsi. Bila tidak ada, Anda tetap dapat berkonsultasi.</p>
                     <p>Praktik ini melayani pasien umum dan tidak menerima BPJS. Admin membalas chat Senin–Sabtu pukul 08.00–17.00 WIB.</p>
                 </div>
+            </div>
+        </section>
+
+        <section id="artikel">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Artikel</h2>
+                </div>
+                <ul class="artikel-home">
+                    <li><a href="artikel/nyeri-pinggang-menjalar-ke-kaki/">Nyeri pinggang menjalar ke kaki: kapan perlu ke dokter saraf?</a></li>
+                    <li><a href="artikel/injeksi-dengan-panduan-usg/">Apa itu injeksi dengan panduan USG?</a></li>
+                    <li><a href="artikel/setelah-pulang-rawat-stroke/">Setelah pulang rawat stroke: apa yang perlu dilakukan?</a></li>
+                </ul>
             </div>
         </section>
 
