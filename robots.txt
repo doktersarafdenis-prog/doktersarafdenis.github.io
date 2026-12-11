@@ -1,16 +1,21 @@
 User-agent: *
 Allow: /
+Disallow: /pratinjau/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /pratinjau/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /pratinjau/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /pratinjau/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /pratinjau/
 
 Sitemap: https://doktersarafdenis.com/sitemap.xml
