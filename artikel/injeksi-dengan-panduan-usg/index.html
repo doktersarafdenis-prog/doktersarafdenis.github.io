@@ -24,7 +24,7 @@
     <link rel="icon" href="../../assets/brand/ikon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -182,55 +182,87 @@
 
 
         :root {
-            --paper: #F7F4EE;
-            --ink: #1F3B5C;
-            --line: #C9C1B4;
+            --paper: #F7F3EC;
+            --ink: #2C3E50;
+            --line: #E2D8CC;
             --accent: #2E6B5A;
+            --accent-mark: #5E9C8A;
             --accent-text: #245C4C;
-            --display: "Fraunces", Georgia, serif;
-            --sans: "Source Sans 3", "Segoe UI", sans-serif;
+            --night: #1F3B5C;
+            --display: "IBM Plex Sans", "Segoe UI", sans-serif;
+            --sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+            --mono: "IBM Plex Mono", ui-monospace, monospace;
             --radius: 0;
         }
-        h1, h2, h3 { font-weight: 560; }
-        .eyebrow { font-family: var(--display); font-style: italic; font-weight: 560; display: inline-block; border-bottom: 1px solid var(--ink); padding-bottom: 0.15rem; }
-        main { counter-reset: bagian; }
-        main > section h2:first-of-type::before {
-            counter-increment: bagian;
-            content: counter(bagian, decimal-leading-zero);
-            color: var(--accent);
-            margin-right: 0.6rem;
-            font-size: 0.78em;
+        h1, h2, h3 { font-weight: 500; color: #243646; }
+        .hero-lead, .layanan-card p, .doctor-desc, .section-head p, .hero-photo figcaption { color: #3A4C5C; }
+        h2::after {
+            content: "";
+            display: block;
+            width: 2.5rem;
+            height: 2px;
+            margin-top: 0.45rem;
+            background: var(--accent-mark);
         }
-        .hero-photo img, .portrait img { border: 1px solid var(--ink); }
-        .alur-steps li::before { font-family: var(--display); }
+        .eyebrow { font-family: var(--sans); font-style: normal; font-weight: 500; color: #243646; border-bottom: 0; display: block; }
+        .eyebrow::before {
+            content: "";
+            display: inline-block;
+            width: 1.15rem;
+            height: 2px;
+            margin-right: 0.55rem;
+            background: var(--accent-mark);
+            vertical-align: middle;
+        }
+        .intro-strip, .biaya-card li, .footer-sip, .alur-steps li::before { font-family: var(--mono); }
+        .intro-strip {
+            background: var(--night);
+            color: var(--paper);
+            border: 0;
+            border-top: 2px solid var(--accent-mark);
+            font-size: 17px;
+            line-height: 1.6;
+        }
+        .intro-strip a.btn-solid, .nav-links a.btn-solid, .btn-solid {
+            background: var(--night);
+            color: var(--paper);
+            border-color: var(--night);
+        }
+        .intro-strip a.btn-solid { background: var(--paper); color: var(--night); border-color: var(--paper); }
+        .btn-ghost { border-color: #CDBFAE; color: #243646; }
+        .hero-photo, .portrait {
+            background-color: #EFE6DA;
+            background-image:
+                linear-gradient(rgba(36, 54, 70, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(36, 54, 70, 0.07) 1px, transparent 1px);
+            background-size: 18px 18px;
+            padding: 12px 12px 14px;
+            box-shadow: inset 0 -2px 0 var(--accent-mark);
+        }
+        .hero-photo { width: min(100%, 320px); }
+        @media (min-width: 900px) {
+            .hero-photo, .portrait { width: auto; }
+        }
 
     
         :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-        .artikel-wrap { max-width: 42rem; padding-top: 2.75rem; padding-bottom: 4.5rem; counter-reset: bagian; }
+        .artikel-wrap { max-width: 42rem; padding-top: 2.75rem; padding-bottom: 4.5rem; }
         @media (max-width: 899px) {
             .artikel-wrap { padding-right: 4.5rem; }
         }
         .artikel-wrap h1 { font-size: clamp(2rem, 5vw, 2.6rem); margin: 0 0 1.15rem; }
         .artikel-wrap h2 { font-size: clamp(1.45rem, 3.2vw, 1.85rem); margin: 2rem 0 0.75rem; }
-        .artikel-wrap h2::before {
-            counter-increment: bagian;
-            content: counter(bagian, decimal-leading-zero);
-            color: var(--accent);
-            margin-right: 0.6rem;
-            font-size: 0.78em;
-        }
-        .rujukan h2::before { content: none; }
         .artikel-wrap p, .artikel-wrap li { color: var(--ink); }
         .artikel-wrap p { margin-bottom: 0.95rem; }
         .artikel-wrap ul, .artikel-wrap ol { margin: 0 0 1rem 1.25rem; }
         .artikel-wrap li { margin-bottom: 0.5rem; }
         .artikel-wrap .btn { margin: 0.35rem 0 1.35rem; }
-        .artikel-note { color: #3A4C5E; }
+        .artikel-note { color: #3A4C5C; }
         .rujukan { margin-top: 2.25rem; padding-top: 1.15rem; border-top: 1px solid var(--line); }
         .rujukan h2 { font-size: 1.2rem; margin-top: 0; }
-        .rujukan ol { font-size: 17px; color: #3A4C5E; }
-        .rujukan li { margin-bottom: 0.65rem; color: #3A4C5E; }
+        .rujukan ol { font-size: 17px; color: #3A4C5C; }
+        .rujukan li { margin-bottom: 0.65rem; color: #3A4C5C; }
         .rujukan a { word-break: break-word; }
         .artikel-reel { max-width: 400px; margin: 1.25rem auto 1.5rem; }
         .artikel-reel-caption { text-align: center; margin-bottom: 0.5rem; }
