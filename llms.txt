@@ -5,10 +5,9 @@
 ## Identitas
 
 - Nama praktik pada Google Business Profile: Praktik dr. Denis Harli Siregar, M.Ked(Neu), Sp.N, FMIN
-- Nama yang tertulis di judul situs: Praktik dr. Denis Harli Siregar, Sp.N
+- Nama yang tertulis di judul, footer, dan halaman: Praktik dr. Denis Harli Siregar, M.Ked(Neu), Sp.N, FMIN
 - Dokter: dr. Denis Harli Siregar, M.Ked(Neu), Sp.N, FMIN, dokter spesialis saraf
-- Alamat pada Google Business Profile: Jl. Perintis Kemerdekaan No.194a, Kel. Kebun Lada, Kec. Binjai Utara, Kota Binjai, Sumatera Utara 20744, Indonesia
-- Alamat yang tertulis di halaman: Jl. Perintis Kemerdekaan No. 194A, Kebun Lada, Binjai Utara, Kota Binjai, Sumatera Utara
+- Alamat: Jl. Perintis Kemerdekaan No. 194A, Kel. Kebun Lada, Kec. Binjai Utara, Kota Binjai, Sumatera Utara 20744, Indonesia. Alamat ini sama di halaman dan di Google Business Profile, dengan penulisan No. 194A.
 - Telepon dan WhatsApp: 0811-6975-050 (+62 811-6975-050), https://wa.me/628116975050?text=Halo%20admin%2C%20saya%20ingin%20membuat%20janji.%0ANama%3A%0AKeluhan%20utama%3A%0ASudah%20berapa%20lama%3A%0ADomisili%20%28kota%2Fkecamatan%29%3A%0ATahu%20praktik%20ini%20dari%3A%20%28Instagram%20%2F%20Google%20%2F%20teman-keluarga%20%2F%20rujukan%20dokter%20%2F%20lainnya%29%0APilihan%20hari%3A%20Senin%20%2F%20Selasa%20%2F%20Kamis
 - Instagram: https://www.instagram.com/doktersarafdenis/
 - Facebook: https://www.facebook.com/doktersarafdenis
@@ -45,6 +44,17 @@
 - Janji dibuat dengan chat admin melalui WhatsApp.
 - Bila ada, bawa hasil lab, foto rontgen/CT/MRI, dan obat yang sedang atau pernah dikonsumsi. Bila tidak ada, tidak apa-apa.
 
+## Artikel
+
+- Indeks: https://doktersarafdenis.com/artikel/
+- Nyeri pinggang menjalar ke kaki: https://doktersarafdenis.com/artikel/nyeri-pinggang-menjalar-ke-kaki/
+- Injeksi dengan panduan USG: https://doktersarafdenis.com/artikel/injeksi-dengan-panduan-usg/
+- Setelah pulang rawat stroke: https://doktersarafdenis.com/artikel/setelah-pulang-rawat-stroke/
+
 ## Halaman
 
 - https://doktersarafdenis.com/
+- https://doktersarafdenis.com/artikel/
+- https://doktersarafdenis.com/artikel/nyeri-pinggang-menjalar-ke-kaki/
+- https://doktersarafdenis.com/artikel/injeksi-dengan-panduan-usg/
+- https://doktersarafdenis.com/artikel/setelah-pulang-rawat-stroke/
