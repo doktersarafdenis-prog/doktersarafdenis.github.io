@@ -41,8 +41,10 @@
 
 - Selasa dan Kamis: janji tidak wajib tetapi dianjurkan. Bisa datang langsung; pasien yang sudah membuat janji dilayani lebih dulu.
 - Senin: janji wajib. Konfirmasi via WhatsApp paling lambat Senin pukul 12.00 WIB.
-- Janji dibuat dengan chat admin melalui WhatsApp.
-- Bila ada, bawa hasil lab, foto rontgen/CT/MRI, dan obat yang sedang atau pernah dikonsumsi. Bila tidak ada, tidak apa-apa.
+- Janji diatur oleh admin praktik melalui WhatsApp. Situs hanya menautkan ke chat tersebut.
+- Bila ada, bawa hasil lab, foto rontgen/CT/MRI, daftar obat yang sedang atau pernah dikonsumsi, dan kartu identitas. Bila hasil pemeriksaan atau daftar obat tidak ada, tidak apa-apa.
+- Pembayaran: tunai atau transfer bank. Nomor rekening tidak dicantumkan di situs. Admin praktik memberikannya langsung setelah pemeriksaan, saat pembayaran. Transfer hanya ke rekening yang admin berikan secara langsung atau melalui WhatsApp resmi praktik. QRIS dan kartu debit tidak tersedia.
+- Cara berobat: https://doktersarafdenis.com/cara-berobat/ — bagian #jadwal #daftar #bawa #bayar #biaya #bpjs
 
 ## Artikel
 
@@ -57,6 +59,7 @@
 ## Halaman
 
 - https://doktersarafdenis.com/
+- https://doktersarafdenis.com/cara-berobat/
 - https://doktersarafdenis.com/artikel/
 - https://doktersarafdenis.com/artikel/nyeri-pinggang-menjalar-ke-kaki/
 - https://doktersarafdenis.com/artikel/injeksi-dengan-panduan-usg/
