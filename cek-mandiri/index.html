@@ -4,21 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cek Mandiri 1 Menit — Praktik dr. Denis Harli Siregar, M.Ked(Neu), Sp.N, FMIN</title>
-    <meta name="description" content="Cek mandiri 1 menit untuk nyeri pinggang atau leher, serta keluarga yang merawat pasca-stroke. Bukan diagnosis. Hasil dapat dikirim ke WhatsApp praktik di Binjai.">
+    <meta name="description" content="Cek mandiri 1 menit untuk nyeri pinggang atau leher, keluarga pasca-stroke, dan keluhan saraf lainnya. Bukan diagnosis. Hasil dapat dikirim ke WhatsApp praktik di Binjai.">
     <link rel="canonical" href="https://doktersarafdenis.com/cek-mandiri/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
     <meta property="og:site_name" content="Praktik dr. Denis Harli Siregar, M.Ked(Neu), Sp.N, FMIN">
     <meta property="og:url" content="https://doktersarafdenis.com/cek-mandiri/">
     <meta property="og:title" content="Cek Mandiri 1 Menit — Praktik dr. Denis Harli Siregar, M.Ked(Neu), Sp.N, FMIN">
-    <meta property="og:description" content="Cek mandiri 1 menit untuk nyeri pinggang atau leher, serta keluarga yang merawat pasca-stroke. Bukan diagnosis. Hasil dapat dikirim ke WhatsApp praktik di Binjai.">
+    <meta property="og:description" content="Cek mandiri 1 menit untuk nyeri pinggang atau leher, keluarga pasca-stroke, dan keluhan saraf lainnya. Bukan diagnosis. Hasil dapat dikirim ke WhatsApp praktik di Binjai.">
     <meta property="og:image" content="https://doktersarafdenis.com/assets/foto/og-1200x630.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="dr. Denis Harli Siregar, M.Ked(Neu), Sp.N, FMIN, dokter spesialis saraf di Binjai">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Cek Mandiri 1 Menit — Praktik dr. Denis Harli Siregar, M.Ked(Neu), Sp.N, FMIN">
-    <meta name="twitter:description" content="Cek mandiri 1 menit untuk nyeri pinggang atau leher, serta keluarga yang merawat pasca-stroke. Bukan diagnosis. Hasil dapat dikirim ke WhatsApp praktik di Binjai.">
+    <meta name="twitter:description" content="Cek mandiri 1 menit untuk nyeri pinggang atau leher, keluarga pasca-stroke, dan keluhan saraf lainnya. Bukan diagnosis. Hasil dapat dikirim ke WhatsApp praktik di Binjai.">
     <meta name="twitter:image" content="https://doktersarafdenis.com/assets/foto/og-1200x630.jpg">
     <meta name="twitter:image:alt" content="dr. Denis Harli Siregar, M.Ked(Neu), Sp.N, FMIN, dokter spesialis saraf di Binjai">
     <link rel="icon" href="../assets/brand/ikon.svg" type="image/svg+xml">
@@ -31,12 +31,13 @@
       "name": "Cek Mandiri 1 Menit",
       "url": "https://doktersarafdenis.com/cek-mandiri/",
       "inLanguage": "id",
-      "description": "Cek mandiri 1 menit untuk nyeri pinggang atau leher, serta keluarga yang merawat pasca-stroke. Bukan diagnosis.",
+      "description": "Cek mandiri 1 menit untuk nyeri pinggang atau leher, keluarga pasca-stroke, dan keluhan saraf lainnya. Bukan diagnosis.",
       "isPartOf": { "@id": "https://doktersarafdenis.com/#praktik" },
       "about": [
         "Nyeri pinggang",
         "Saraf kejepit",
-        "Perawatan pasca-stroke"
+        "Perawatan pasca-stroke",
+        "Keluhan saraf lainnya"
       ],
       "publisher": {
         "@type": "MedicalClinic",
@@ -175,6 +176,17 @@
         }
         .jalur-btn strong { display: block; font-size: 1.15rem; font-weight: 500; margin-bottom: 0.2rem; }
         .jalur-btn span { display: block; color: #3A4C5C; font-size: 16px; font-weight: 400; }
+        .jalur-btn-utama { min-height: 88px; border-color: #CDBFAE; }
+        .jalur-btn-utama strong { font-size: 1.22rem; }
+        .jalur-lain { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+        .jalur-lain-label {
+            margin: 0 0 0.55rem;
+            font-family: var(--mono);
+            font-size: 15px;
+            color: var(--accent-text);
+        }
+        .jalur-btn-sekunder { min-height: 64px; padding: 0.8rem 1.05rem; }
+        .jalur-btn-sekunder strong { font-size: 1.05rem; }
         .jalur-btn[aria-pressed="true"] {
             border-color: var(--night);
             box-shadow: inset 3px 0 0 var(--accent-mark);
@@ -203,7 +215,7 @@
             background: var(--night);
             color: var(--paper);
         }
-        #mulai, #formA, #formB, #hasil, #tunggu { scroll-margin-top: 5.75rem; }
+        #mulai, #formA, #formB, #formC, #hasil, #tunggu { scroll-margin-top: 5.75rem; }
         .hasil { margin-top: 1.6rem; padding-top: 0.4rem; }
         .hasil-tenang {
             padding: 1.15rem 0 0.2rem;
@@ -307,13 +319,20 @@
             <div id="mulai">
                 <h2>Pilih jalur</h2>
                 <div class="jalur-pilih" role="group" aria-label="Pilih jalur cek mandiri">
-                    <button type="button" class="jalur-btn" data-jalur="A" aria-pressed="false">
+                    <button type="button" class="jalur-btn jalur-btn-utama" data-jalur="A" aria-pressed="false">
                         <strong>Nyeri pinggang / leher (saraf kejepit)</strong>
                         <span>Untuk nyeri pinggang, punggung bawah, leher, atau nyeri yang menjalar.</span>
                     </button>
-                    <button type="button" class="jalur-btn" data-jalur="B" aria-pressed="false">
+                    <button type="button" class="jalur-btn jalur-btn-utama" data-jalur="B" aria-pressed="false">
                         <strong>Keluarga pasca-stroke</strong>
                         <span>Untuk keluarga yang merawat orang tua atau anggota keluarga setelah stroke.</span>
+                    </button>
+                </div>
+                <div class="jalur-lain">
+                    <p class="jalur-lain-label">Keluhan lain</p>
+                    <button type="button" class="jalur-btn jalur-btn-sekunder" data-jalur="C" aria-pressed="false">
+                        <strong>Keluhan saraf lainnya</strong>
+                        <span>Misalnya wajah mencong, sakit kepala berulang, vertigo, kesemutan, atau tremor.</span>
                     </button>
                 </div>
             </div>
@@ -418,6 +437,47 @@
                 </fieldset>
             </form>
 
+            <form id="formC" hidden>
+                <p class="cek-progress" id="progressC">Jalur keluhan saraf lainnya</p>
+
+                <fieldset class="cek-q">
+                    <legend class="sr-only">Apa keluhan utama saat ini?</legend>
+                    <h2>1. Apa keluhan utama saat ini?</h2>
+                    <div class="pilihan" data-group="cKeluhan" data-multi="false">
+                        <button type="button" data-value="wajah" aria-pressed="false">Wajah mencong sebelah / dugaan Bell's palsy</button>
+                        <button type="button" data-value="kepala" aria-pressed="false">Sakit kepala berulang / migrain</button>
+                        <button type="button" data-value="vertigo" aria-pressed="false">Pusing berputar / vertigo</button>
+                        <button type="button" data-value="kesemutan" aria-pressed="false">Kesemutan atau kebas</button>
+                        <button type="button" data-value="tremor" aria-pressed="false">Tremor / gangguan gerak</button>
+                        <button type="button" data-value="lain" aria-pressed="false">Keluhan saraf lainnya</button>
+                    </div>
+                </fieldset>
+
+                <fieldset class="cek-q">
+                    <legend class="sr-only">Sudah berapa lama keluhan dirasakan?</legend>
+                    <h2>2. Sudah berapa lama keluhan dirasakan?</h2>
+                    <div class="pilihan" data-group="cLama" data-multi="false">
+                        <button type="button" data-value="baru" aria-pressed="false">Baru muncul, kurang dari 72 jam</button>
+                        <button type="button" data-value="sedang" aria-pressed="false">Beberapa hari sampai beberapa minggu</button>
+                        <button type="button" data-value="lama" aria-pressed="false">Berulang, atau lebih dari 1 bulan</button>
+                    </div>
+                </fieldset>
+
+                <fieldset class="cek-q">
+                    <legend class="sr-only">Apakah ada salah satu tanda bahaya berikut?</legend>
+                    <h2>3. Apakah ada salah satu tanda berikut?</h2>
+                    <p class="cek-hint">Boleh pilih lebih dari satu. Kalau tidak ada, pilih pilihan terakhir.</p>
+                    <div class="pilihan" data-group="cBahaya" data-multi="true" data-none="aman">
+                        <button type="button" data-value="stroke" aria-pressed="false">Wajah mencong mendadak disertai lemah lengan atau kaki sesisi, atau bicara pelo</button>
+                        <button type="button" data-value="petir" aria-pressed="false">Sakit kepala hebat mendadak, seperti disambar petir</button>
+                        <button type="button" data-value="kejang" aria-pressed="false">Kejang baru atau berulang</button>
+                        <button type="button" data-value="sadar" aria-pressed="false">Penurunan kesadaran</button>
+                        <button type="button" data-value="kuduk" aria-pressed="false">Demam tinggi disertai kaku kuduk</button>
+                        <button type="button" data-value="aman" aria-pressed="false">Tidak ada satu pun di atas</button>
+                    </div>
+                </fieldset>
+            </form>
+
             <p class="cek-note" id="tunggu" hidden>Jawab semua pertanyaan di atas. Hasilnya akan muncul di sini.</p>
 
             <section class="hasil" id="hasil" hidden aria-live="polite"></section>
@@ -480,6 +540,10 @@
             var ARTIKEL_B = [
                 { href: "../artikel/setelah-pulang-rawat-stroke/", label: "Setelah pulang rawat stroke: apa yang perlu dilakukan?" }
             ];
+            var TAUTAN_C = [
+                { href: "../cara-berobat/", label: "Cara berobat di praktik" },
+                { href: "../artikel/", label: "Artikel dari dr. Denis" }
+            ];
 
             var LABELS = {
                 aLokasi: {
@@ -528,6 +592,26 @@
                 bCatatan: {
                     ya: "Ya, ingin membawa catatan kontrol",
                     nanti: "Belum, nanti saja"
+                },
+                cKeluhan: {
+                    wajah: "Wajah mencong sebelah / dugaan Bell's palsy",
+                    kepala: "Sakit kepala berulang / migrain",
+                    vertigo: "Pusing berputar / vertigo",
+                    kesemutan: "Kesemutan atau kebas",
+                    tremor: "Tremor / gangguan gerak",
+                    lain: "Keluhan saraf lainnya"
+                },
+                cLama: {
+                    baru: "Baru muncul, kurang dari 72 jam",
+                    sedang: "Beberapa hari sampai beberapa minggu",
+                    lama: "Berulang, atau lebih dari 1 bulan"
+                },
+                cBahaya: {
+                    stroke: "Wajah mencong mendadak disertai lemah lengan atau kaki sesisi, atau bicara pelo",
+                    petir: "Sakit kepala hebat mendadak, seperti disambar petir",
+                    kejang: "Kejang baru atau berulang",
+                    sadar: "Penurunan kesadaran",
+                    kuduk: "Demam tinggi disertai kaku kuduk"
                 }
             };
 
@@ -542,11 +626,16 @@
                 bAman: false,
                 bLama: "",
                 bTantangan: [],
-                bCatatan: ""
+                bCatatan: "",
+                cKeluhan: "",
+                cLama: "",
+                cBahaya: [],
+                cAman: false
             };
 
             var formA = document.getElementById("formA");
             var formB = document.getElementById("formB");
+            var formC = document.getElementById("formC");
             var hasil = document.getElementById("hasil");
             var tunggu = document.getElementById("tunggu");
 
@@ -560,14 +649,21 @@
             function bSelesai() {
                 return state.jalur === "B" && (state.bGejala.length > 0 || state.bAman) && state.bLama && state.bTantangan.length > 0 && state.bCatatan;
             }
+            function cSelesai() {
+                return state.jalur === "C" && state.cKeluhan && state.cLama && (state.cBahaya.length > 0 || state.cAman);
+            }
             function aDaruratSegera() {
                 return state.jalur === "A" && state.aBahaya.length > 0;
             }
             function bDaruratSegera() {
                 return state.jalur === "B" && state.bGejala.length > 0;
             }
+            function cDaruratSegera() {
+                return state.jalur === "C" && state.cBahaya.length > 0;
+            }
             function aBahayaAda() { return state.aBahaya.length > 0; }
             function bBahayaAda() { return state.bGejala.length > 0; }
+            function cBahayaAda() { return state.cBahaya.length > 0; }
 
             function worryNote() {
                 if (state.aKhawatir === "operasi") return "Banyak nyeri pinggang atau leher membaik tanpa operasi. Operasi biasanya hanya dipertimbangkan pada keadaan tertentu, setelah pemeriksaan dan penanganan lain dicoba.";
@@ -605,7 +701,7 @@
                         lines.push("");
                         lines.push("Catatan: ada tanda yang perlu ke IGD. Pesan ini dikirim setelah penanganan darurat, atau untuk kabar kepada praktik.");
                     }
-                } else {
+                } else if (state.jalur === "B") {
                     lines.push("Keluhan: Keluarga merawat pasien pasca-stroke");
                     lines.push("Gejala mendadak baru hari ini: " + (bBahayaAda() ? labelsOf("bGejala", state.bGejala) : "Tidak ada"));
                     if (state.bLama) lines.push("Lama pasca-stroke: " + LABELS.bLama[state.bLama]);
@@ -614,6 +710,15 @@
                     if (bBahayaAda()) {
                         lines.push("");
                         lines.push("Catatan: ada gejala mendadak baru. Utamakan IGD. Pesan ini untuk kabar setelah penanganan darurat.");
+                    }
+                } else {
+                    lines.push("Keluhan: Keluhan saraf lainnya");
+                    if (state.cKeluhan) lines.push("Keluhan utama: " + LABELS.cKeluhan[state.cKeluhan]);
+                    if (state.cLama) lines.push("Sudah berapa lama: " + LABELS.cLama[state.cLama]);
+                    lines.push("Tanda bahaya: " + (cBahayaAda() ? labelsOf("cBahaya", state.cBahaya) : "Tidak ada"));
+                    if (cBahayaAda()) {
+                        lines.push("");
+                        lines.push("Catatan: ada tanda yang perlu ke IGD. Pesan ini dikirim setelah penanganan darurat, atau untuk kabar kepada praktik.");
                     }
                 }
                 lines.push("");
@@ -631,8 +736,8 @@
                 });
             }
 
-            function artikelHtml(list) {
-                return '<div class="baca-lanjut"><h3>Baca artikel dari dr. Denis</h3><ul>' +
+            function artikelHtml(list, heading) {
+                return '<div class="baca-lanjut"><h3>' + escapeHtml(heading || "Baca artikel dari dr. Denis") + "</h3><ul>" +
                     list.map(function (item) {
                         return '<li><a href="' + item.href + '">' + escapeHtml(item.label) + "</a></li>";
                     }).join("") +
@@ -648,7 +753,7 @@
                     var on = false;
                     if (multi) {
                         if (noneVal && v === noneVal) {
-                            on = (group === "aBahaya" && state.aAman) || (group === "bGejala" && state.bAman);
+                            on = (group === "aBahaya" && state.aAman) || (group === "bGejala" && state.bAman) || (group === "cBahaya" && state.cAman);
                         } else {
                             on = state[group].indexOf(v) !== -1;
                         }
@@ -666,12 +771,17 @@
                 });
             }
 
+            function tampilkanForm() {
+                formA.hidden = state.jalur !== "A";
+                formB.hidden = state.jalur !== "B";
+                formC.hidden = state.jalur !== "C";
+            }
+
             function pilihJalur(jalur) {
                 state.jalur = jalur;
-                formA.hidden = jalur !== "A";
-                formB.hidden = jalur !== "B";
+                tampilkanForm();
                 renderHasil();
-                var target = jalur === "A" ? formA : formB;
+                var target = jalur === "A" ? formA : (jalur === "B" ? formB : formC);
                 target.scrollIntoView({ behavior: "smooth", block: "start" });
             }
 
@@ -687,8 +797,13 @@
                 state.bLama = "";
                 state.bTantangan = [];
                 state.bCatatan = "";
+                state.cKeluhan = "";
+                state.cLama = "";
+                state.cBahaya = [];
+                state.cAman = false;
                 formA.hidden = true;
                 formB.hidden = true;
+                formC.hidden = true;
                 hasil.hidden = true;
                 hasil.innerHTML = "";
                 tunggu.hidden = true;
@@ -706,7 +821,7 @@
                     var raw = sessionStorage.getItem("cekMandiri");
                     if (!raw) return;
                     var saved = JSON.parse(raw);
-                    if (!saved || (saved.jalur !== "A" && saved.jalur !== "B" && saved.jalur !== "")) return;
+                    if (!saved || (saved.jalur !== "A" && saved.jalur !== "B" && saved.jalur !== "C" && saved.jalur !== "")) return;
                     Object.keys(state).forEach(function (k) {
                         if (saved[k] !== undefined) state[k] = saved[k];
                     });
@@ -716,8 +831,8 @@
             function renderHasil() {
                 refreshButtons();
                 simpanState();
-                var daruratSegera = aDaruratSegera() || bDaruratSegera();
-                var selesai = aSelesai() || bSelesai() || daruratSegera;
+                var daruratSegera = aDaruratSegera() || bDaruratSegera() || cDaruratSegera();
+                var selesai = aSelesai() || bSelesai() || cSelesai() || daruratSegera;
                 tunggu.hidden = !state.jalur || selesai;
                 if (!selesai) {
                     hasil.hidden = true;
@@ -727,7 +842,7 @@
 
                 var waText = buildWa();
                 var href = waHref(waText);
-                var darurat = (state.jalur === "A" && aBahayaAda()) || (state.jalur === "B" && bBahayaAda());
+                var darurat = (state.jalur === "A" && aBahayaAda()) || (state.jalur === "B" && bBahayaAda()) || (state.jalur === "C" && cBahayaAda());
                 var html = "";
 
                 if (state.jalur === "A" && aBahayaAda()) {
@@ -747,6 +862,25 @@
                     html += "<p>Penanganan biasanya bertahap: mulai dari pemeriksaan saraf, lalu obat dan latihan yang sesuai. Bila memang diperlukan, ada juga pilihan penanganan nyeri yang terarah tanpa operasi dengan panduan USG.</p>";
                     html += '<p class="cek-note">Catatan: hasil ini hanya edukasi awal, bukan diagnosis. Kepastiannya ditentukan setelah pemeriksaan langsung oleh dokter.</p>';
                     html += artikelHtml(ARTIKEL_A);
+                    html += "</div>";
+                } else if (state.jalur === "C" && cBahayaAda()) {
+                    html += '<div class="hasil-darurat">';
+                    html += "<h2>Segera ke IGD</h2>";
+                    html += "<p>Ada tanda yang perlu diperiksa segera: " + escapeHtml(labelsOf("cBahaya", state.cBahaya)) + ".</p>";
+                    html += "<p>Jangan menunggu jadwal praktik atau balasan WhatsApp. Segera bawa ke IGD rumah sakit terdekat.</p>";
+                    html += "<p>Hasil ini hanya menandai jawaban yang dipilih. Ini bukan diagnosis.</p>";
+                    html += artikelHtml(TAUTAN_C, "Halaman praktik");
+                    html += "</div>";
+                } else if (state.jalur === "C") {
+                    html += '<div class="hasil-tenang">';
+                    html += "<h2>Tidak ada tanda bahaya dari jawaban Anda</h2>";
+                    html += "<p>Keluhan yang dipilih: " + escapeHtml(LABELS.cKeluhan[state.cKeluhan] || "") + ". Lama keluhan: " + escapeHtml(LABELS.cLama[state.cLama] || "") + ".</p>";
+                    html += "<p>Dari jawaban yang dipilih, tidak tampak tanda yang harus ditangani darurat. Keluhan saraf tetap layak diperiksa dengan tenang agar penyebabnya lebih jelas.</p>";
+                    if (state.cKeluhan === "wajah" && state.cLama === "baru") {
+                        html += "<p>Bila wajah mencong baru muncul dalam 72 jam, pemeriksaan saraf lebih awal bermanfaat agar penanganan dapat disusun secara optimal.</p>";
+                    }
+                    html += '<p class="cek-note">Catatan: hasil ini hanya edukasi awal, bukan diagnosis. Kepastiannya ditentukan setelah pemeriksaan langsung oleh dokter.</p>';
+                    html += artikelHtml(TAUTAN_C, "Langkah berikutnya");
                     html += "</div>";
                 } else if (state.jalur === "B" && bBahayaAda()) {
                     html += '<div class="hasil-darurat">';
@@ -823,10 +957,14 @@
                         } else if (group === "bGejala") {
                             state.bAman = true;
                             state.bGejala = [];
+                        } else if (group === "cBahaya") {
+                            state.cAman = true;
+                            state.cBahaya = [];
                         }
                     } else {
                         if (group === "aBahaya") state.aAman = false;
                         if (group === "bGejala") state.bAman = false;
+                        if (group === "cBahaya") state.cAman = false;
                         var list = state[group];
                         var idx = list.indexOf(value);
                         if (idx === -1) list.push(value);
@@ -842,20 +980,23 @@
             if (jalurParam === "nyeri" || jalurParam === "pinggang" || jalurParam === "a") {
                 if (state.jalur !== "A") pilihJalur("A");
                 else {
-                    formA.hidden = false;
-                    formB.hidden = true;
+                    tampilkanForm();
                     renderHasil();
                 }
             } else if (jalurParam === "stroke" || jalurParam === "pasca-stroke" || jalurParam === "b") {
                 if (state.jalur !== "B") pilihJalur("B");
                 else {
-                    formB.hidden = false;
-                    formA.hidden = true;
+                    tampilkanForm();
                     renderHasil();
                 }
-            } else if (state.jalur === "A" || state.jalur === "B") {
-                formA.hidden = state.jalur !== "A";
-                formB.hidden = state.jalur !== "B";
+            } else if (jalurParam === "lainnya" || jalurParam === "saraf" || jalurParam === "c") {
+                if (state.jalur !== "C") pilihJalur("C");
+                else {
+                    tampilkanForm();
+                    renderHasil();
+                }
+            } else if (state.jalur === "A" || state.jalur === "B" || state.jalur === "C") {
+                tampilkanForm();
                 renderHasil();
             }
         })();
