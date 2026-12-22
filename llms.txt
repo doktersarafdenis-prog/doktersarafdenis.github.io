@@ -45,6 +45,7 @@
 - Bila ada, bawa hasil lab, foto rontgen/CT/MRI, daftar obat yang sedang atau pernah dikonsumsi, dan kartu identitas. Bila hasil pemeriksaan atau daftar obat tidak ada, tidak apa-apa.
 - Pembayaran: tunai atau transfer bank. Nomor rekening tidak dicantumkan di situs. Admin praktik memberikannya langsung setelah pemeriksaan, saat pembayaran. Transfer hanya ke rekening yang admin berikan secara langsung atau melalui WhatsApp resmi praktik. QRIS dan kartu debit tidak tersedia.
 - Cara berobat: https://doktersarafdenis.com/cara-berobat/ — bagian #jadwal #daftar #bawa #bayar #biaya #bpjs
+- Cek Mandiri 1 Menit: https://doktersarafdenis.com/cek-mandiri/ — edukasi awal untuk nyeri pinggang/leher dan keluarga pasca-stroke; bukan diagnosis; ringkasan dapat dikirim ke WhatsApp praktik.
 
 ## Artikel
 
@@ -60,6 +61,7 @@
 
 - https://doktersarafdenis.com/
 - https://doktersarafdenis.com/cara-berobat/
+- https://doktersarafdenis.com/cek-mandiri/
 - https://doktersarafdenis.com/artikel/
 - https://doktersarafdenis.com/artikel/nyeri-pinggang-menjalar-ke-kaki/
 - https://doktersarafdenis.com/artikel/injeksi-dengan-panduan-usg/
