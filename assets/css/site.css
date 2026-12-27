@@ -241,7 +241,6 @@ strong { font-weight: 600; }
     line-height: 24px;
     color: var(--ink);
     margin: 0 0 1.15rem;
-    padding-right: 3.75rem;
 }
 .hero-photo img, .portrait img {
     width: 100%;
@@ -254,7 +253,6 @@ strong { font-weight: 600; }
     display: flex;
     flex-direction: column;
     gap: 0.7rem;
-    padding-right: 3.75rem;
 }
 .hero-cta .btn { width: 100%; }
 .hero-cta-row {
@@ -492,6 +490,10 @@ footer a { color: #D5E6E0; }
     z-index: 15;
 }
 .fab-wa svg { width: 28px; height: 28px; fill: currentColor; }
+@media (max-width: 899px) {
+    .fab-wa { display: none; }
+    body { padding-bottom: 0; }
+}
 
 /* Inner pages */
 .intro-strip-page {
@@ -715,13 +717,13 @@ fieldset.cek-q legend { padding: 0; }
 .wa-kartu {
     margin-top: 1.5rem;
     padding: 1.2rem 1.1rem 1.15rem;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--accent);
+    background: #E7F0EC;
+    border: 1px solid var(--accent);
+    border-top: 4px solid var(--accent);
     border-radius: var(--radius-photo);
 }
-.wa-kartu h2 { margin-bottom: 0.55rem; font-size: 28px; line-height: 1.25; }
-.wa-kartu .cek-note { margin-bottom: 0; padding-right: 3.6rem; }
+.wa-kartu h2 { margin-bottom: 0.55rem; font-size: 28px; line-height: 1.25; color: var(--night); }
+.wa-kartu .cek-note { margin-bottom: 0; }
 .wa-pratinjau {
     margin: 1.1rem 0;
     padding: 0.9rem 0 0.2rem;
@@ -732,9 +734,15 @@ fieldset.cek-q legend { padding: 0; }
     line-height: 24px;
     color: var(--ink);
 }
+.wa-kartu .wa-pratinjau {
+    padding: 0.9rem 0.85rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
 .hasil-aksi { display: flex; flex-direction: column; gap: 0.65rem; margin: 0.4rem 0 1rem; }
 .hasil-aksi .btn { width: 100%; }
-.hasil-aksi .btn-wa { min-height: 52px; font-size: 17px; }
+.hasil-aksi .btn-wa { min-height: 52px; font-size: 18px; }
 .sr-only {
     position: absolute;
     width: 1px;
@@ -761,15 +769,8 @@ fieldset.cek-q legend { padding: 0; }
     .hasil-wa-atas .btn { width: auto; }
 }
 
-@media (max-width: 899px) {
-    .biaya-card > p { padding-right: 3.6rem; }
-    .biaya-card > .btn { width: calc(100% - 3.6rem); }
-    .cta-chat p, .cta-chat h2 { padding-right: 3.6rem; }
-}
-
 @media (min-width: 900px) {
     :root { --gutter: 48px; --measure: 1248px; }
-    .wa-kartu .cek-note { padding-right: 0; }
     body { font-size: 17px; line-height: 1.5; }
     h1, .hero-title, .artikel-wrap h1, .cek-wrap h1 { font-size: 56px; line-height: 64px; }
     h2 { font-size: 34px; }
@@ -795,8 +796,8 @@ fieldset.cek-q legend { padding: 0; }
         object-position: center 16%;
     }
     .hero-slogan { font-size: 22px; line-height: 1.4; }
-    .hero-lead { font-size: 17px; line-height: 1.5; padding-right: 0; }
-    .hero-cta { flex-direction: row; flex-wrap: wrap; align-items: center; padding-right: 0; }
+    .hero-lead { font-size: 17px; line-height: 1.5; }
+    .hero-cta { flex-direction: row; flex-wrap: wrap; align-items: center; }
     .hero-cta .btn, .hero-cta-row .btn { width: auto; }
     .hero-cta-row { display: contents; }
     .jadwal-panel {
