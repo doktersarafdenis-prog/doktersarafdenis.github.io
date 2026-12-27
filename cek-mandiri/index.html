@@ -302,7 +302,7 @@
 
     <div class="intro-strip">
         <div class="container">
-            <p>Jawaban tidak dikirim ke server situs ini. Hasil hanya edukasi awal, bukan diagnosis. Bila ada tanda bahaya, utamakan IGD.</p>
+            <p>Jawaban tidak dikirim ke server situs ini. Hasil hanya edukasi awal, bukan diagnosis. Bila ada tanda bahaya, langsung ke IGD terdekat.</p>
         </div>
     </div>
 
@@ -712,7 +712,7 @@
                     if (state.bCatatan) lines.push("Membawa catatan kontrol: " + LABELS.bCatatan[state.bCatatan]);
                     if (bBahayaAda()) {
                         lines.push("");
-                        lines.push("Catatan: ada gejala mendadak baru. Utamakan IGD. Pesan ini untuk kabar setelah penanganan darurat.");
+                        lines.push("Catatan: ada gejala mendadak baru. Langsung ke IGD terdekat. Pesan ini untuk kabar setelah penanganan darurat.");
                     }
                 } else {
                     lines.push("Keluhan: Keluhan saraf lainnya");
@@ -850,9 +850,9 @@
 
                 if (state.jalur === "A" && aBahayaAda()) {
                     html += '<div class="hasil-darurat">';
-                    html += "<h2>Segera ke IGD</h2>";
+                    html += "<h2>Langsung ke IGD terdekat</h2>";
                     html += "<p>Ada tanda yang perlu diperiksa segera: " + escapeHtml(labelsOf("aBahaya", state.aBahaya)) + ".</p>";
-                    html += "<p>Jangan menunggu jadwal praktik atau balasan WhatsApp. Segera bawa ke IGD rumah sakit terdekat.</p>";
+                    html += "<p>Jangan menunggu jadwal praktik atau balasan WhatsApp. Langsung ke IGD terdekat.</p>";
                     html += "<p>Hasil ini hanya menandai jawaban yang dipilih. Ini bukan diagnosis.</p>";
                     html += artikelHtml(ARTIKEL_A);
                     html += "</div>";
@@ -868,9 +868,9 @@
                     html += "</div>";
                 } else if (state.jalur === "C" && cBahayaAda()) {
                     html += '<div class="hasil-darurat">';
-                    html += "<h2>Segera ke IGD</h2>";
+                    html += "<h2>Langsung ke IGD terdekat</h2>";
                     html += "<p>Ada tanda yang perlu diperiksa segera: " + escapeHtml(labelsOf("cBahaya", state.cBahaya)) + ".</p>";
-                    html += "<p>Jangan menunggu jadwal praktik atau balasan WhatsApp. Segera bawa ke IGD rumah sakit terdekat.</p>";
+                    html += "<p>Jangan menunggu jadwal praktik atau balasan WhatsApp. Langsung ke IGD terdekat.</p>";
                     html += "<p>Hasil ini hanya menandai jawaban yang dipilih. Ini bukan diagnosis.</p>";
                     html += artikelHtml(TAUTAN_C, "Halaman praktik");
                     html += "</div>";
@@ -887,9 +887,9 @@
                     html += "</div>";
                 } else if (state.jalur === "B" && bBahayaAda()) {
                     html += '<div class="hasil-darurat">';
-                    html += "<h2>Segera ke IGD</h2>";
+                    html += "<h2>Langsung ke IGD terdekat</h2>";
                     html += "<p>Ada gejala mendadak baru hari ini: " + escapeHtml(labelsOf("bGejala", state.bGejala)) + ".</p>";
-                    html += "<p>Ini bisa tanda stroke baru atau stroke berulang. Segera bawa ke IGD rumah sakit terdekat, jangan menunggu jadwal kontrol.</p>";
+                    html += "<p>Ini bisa tanda stroke baru atau stroke berulang. Langsung ke IGD terdekat, jangan menunggu jadwal kontrol.</p>";
                     html += "<p>Jangan beri makan atau minum apa pun sampai diperiksa, karena bisa tersedak. Catat jam gejala pertama kali muncul dan sampaikan ke petugas IGD.</p>";
                     html += "<p>Hasil ini hanya menandai jawaban yang dipilih. Ini bukan diagnosis.</p>";
                     html += artikelHtml(ARTIKEL_B);
@@ -911,7 +911,7 @@
                     } else {
                         html += "<p>Kalau sempat, mulai catat tensi dan daftar obat dari sekarang. Catatan sederhana pun sudah sangat membantu saat kontrol.</p>";
                     }
-                    html += "<p>Bila nanti muncul gejala mendadak baru seperti wajah mencong, lengan atau kaki lemas, atau bicara pelo, segera ke IGD.</p>";
+                    html += "<p>Bila nanti muncul gejala mendadak baru seperti wajah mencong, lengan atau kaki lemas, atau bicara pelo, langsung ke IGD terdekat.</p>";
                     html += '<p class="cek-note">Catatan: hasil ini hanya edukasi awal, bukan diagnosis. Kepastiannya ditentukan setelah pemeriksaan langsung oleh dokter.</p>';
                     html += artikelHtml(ARTIKEL_B);
                     html += "</div>";
@@ -920,7 +920,7 @@
                 html += "<h2>Kirim ringkasan ke WhatsApp praktik</h2>";
                 html += "<p>Tombol di bawah membuka WhatsApp ke 0811-6975-050. Pesan sudah terisi dari jawaban Anda, sehingga admin menerima konteks yang rapi.</p>";
                 if (darurat) {
-                    html += "<p>Pada hasil tanda bahaya, tombol ini hanya untuk kabar setelah pasien ditangani di IGD. Utamakan ke IGD.</p>";
+                    html += "<p>Pada hasil tanda bahaya, tombol ini hanya untuk kabar setelah pasien ditangani di IGD. Langsung ke IGD terdekat.</p>";
                 }
                 html += '<pre class="wa-pratinjau" id="waPreview">' + escapeHtml(waText) + "</pre>";
                 html += '<div class="hasil-aksi">';
