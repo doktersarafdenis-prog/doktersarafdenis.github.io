@@ -217,6 +217,26 @@
         }
         #mulai, #formA, #formB, #formC, #hasil, #tunggu { scroll-margin-top: 5.75rem; }
         .hasil { margin-top: 1.6rem; padding-top: 0.4rem; }
+        .cek-wrap.hasil-tampil .cek-lead,
+        .cek-wrap.hasil-tampil > .cek-note { display: none; }
+        .cek-wrap.hasil-tampil .hasil { margin-top: 0.35rem; }
+        .hasil-ubah {
+            display: flex;
+            justify-content: flex-end;
+            margin: 0 0 0.35rem;
+        }
+        .btn-ubah {
+            border: 0;
+            background: transparent;
+            color: var(--accent-text);
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+            min-height: 44px;
+            padding: 0.35rem 0;
+        }
         .hasil-tenang {
             padding: 1.15rem 0 0.2rem;
             border-top: 2px solid var(--accent-mark);
@@ -338,6 +358,8 @@
                     </button>
                 </div>
             </div>
+
+            <section class="hasil" id="hasil" hidden aria-live="polite"></section>
 
             <form id="formA" hidden>
                 <p class="cek-progress" id="progressA">Jalur nyeri pinggang / leher</p>
@@ -481,8 +503,6 @@
             </form>
 
             <p class="cek-note" id="tunggu" hidden>Jawab semua pertanyaan di atas. Hasilnya akan muncul di sini.</p>
-
-            <section class="hasil" id="hasil" hidden aria-live="polite"></section>
         </div>
     </main>
 
@@ -641,6 +661,9 @@
             var formC = document.getElementById("formC");
             var hasil = document.getElementById("hasil");
             var tunggu = document.getElementById("tunggu");
+            var mulai = document.getElementById("mulai");
+            var cekWrap = document.querySelector(".cek-wrap");
+            var ubahJawaban = false;
 
             function labelsOf(group, values) {
                 return values.map(function (v) { return LABELS[group][v]; }).filter(Boolean).join("; ");
@@ -774,18 +797,35 @@
                 });
             }
 
+            function hasilSiap() {
+                return aSelesai() || bSelesai() || cSelesai() || aDaruratSegera() || bDaruratSegera() || cDaruratSegera();
+            }
+
+            function tampilkanHasilUtama() {
+                return hasilSiap() && !ubahJawaban;
+            }
+
             function tampilkanForm() {
-                formA.hidden = state.jalur !== "A";
-                formB.hidden = state.jalur !== "B";
-                formC.hidden = state.jalur !== "C";
+                var hasilUtama = tampilkanHasilUtama();
+                mulai.hidden = hasilUtama;
+                formA.hidden = hasilUtama || state.jalur !== "A";
+                formB.hidden = hasilUtama || state.jalur !== "B";
+                formC.hidden = hasilUtama || state.jalur !== "C";
+                cekWrap.classList.toggle("hasil-tampil", hasilUtama);
+            }
+
+            function formAktif() {
+                return state.jalur === "A" ? formA : (state.jalur === "B" ? formB : formC);
             }
 
             function pilihJalur(jalur) {
                 state.jalur = jalur;
+                ubahJawaban = false;
                 tampilkanForm();
                 renderHasil();
-                var target = jalur === "A" ? formA : (jalur === "B" ? formB : formC);
-                target.scrollIntoView({ behavior: "smooth", block: "start" });
+                if (!tampilkanHasilUtama()) {
+                    formAktif().scrollIntoView({ behavior: "smooth", block: "start" });
+                }
             }
 
             function resetAll() {
@@ -804,15 +844,18 @@
                 state.cLama = "";
                 state.cBahaya = [];
                 state.cAman = false;
+                ubahJawaban = false;
                 formA.hidden = true;
                 formB.hidden = true;
                 formC.hidden = true;
+                mulai.hidden = false;
                 hasil.hidden = true;
                 hasil.innerHTML = "";
                 tunggu.hidden = true;
+                cekWrap.classList.remove("hasil-tampil");
                 try { sessionStorage.removeItem("cekMandiri"); } catch (e) {}
                 refreshButtons();
-                document.getElementById("mulai").scrollIntoView({ behavior: "smooth", block: "start" });
+                mulai.scrollIntoView({ behavior: "smooth", block: "start" });
             }
 
             function simpanState() {
@@ -836,8 +879,14 @@
                 simpanState();
                 var daruratSegera = aDaruratSegera() || bDaruratSegera() || cDaruratSegera();
                 var selesai = aSelesai() || bSelesai() || cSelesai() || daruratSegera;
-                tunggu.hidden = !state.jalur || selesai;
+                tampilkanForm();
+                tunggu.hidden = !state.jalur || selesai || ubahJawaban;
                 if (!selesai) {
+                    hasil.hidden = true;
+                    hasil.innerHTML = "";
+                    return;
+                }
+                if (ubahJawaban) {
                     hasil.hidden = true;
                     hasil.innerHTML = "";
                     return;
@@ -917,6 +966,7 @@
                     html += "</div>";
                 }
 
+                html = '<div class="hasil-ubah"><button type="button" class="btn-ubah" id="ubahJawaban">Ubah jawaban</button></div>' + html;
                 html += "<h2>Kirim ringkasan ke WhatsApp praktik</h2>";
                 html += "<p>Tombol di bawah membuka WhatsApp ke 0811-6975-050. Pesan sudah terisi dari jawaban Anda, sehingga admin menerima konteks yang rapi.</p>";
                 if (darurat) {
@@ -933,6 +983,11 @@
                 hasil.innerHTML = html;
                 hasil.hidden = false;
                 document.getElementById("ulangCek").addEventListener("click", resetAll);
+                document.getElementById("ubahJawaban").addEventListener("click", function () {
+                    ubahJawaban = true;
+                    renderHasil();
+                    formAktif().scrollIntoView({ behavior: "smooth", block: "start" });
+                });
                 if (!sudahTampil) hasil.scrollIntoView({ behavior: "smooth", block: "start" });
             }
 
@@ -973,6 +1028,7 @@
                         if (idx === -1) list.push(value);
                         else list.splice(idx, 1);
                     }
+                    ubahJawaban = false;
                     renderHasil();
                 });
             });
