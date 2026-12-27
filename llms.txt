@@ -47,6 +47,7 @@
 - Pembayaran: tunai atau transfer bank. Nomor rekening tidak dicantumkan di situs. Admin praktik memberikannya langsung setelah pemeriksaan, saat pembayaran. Transfer hanya ke rekening yang admin berikan secara langsung atau melalui WhatsApp resmi praktik. QRIS dan kartu debit tidak tersedia.
 - Cara berobat: https://doktersarafdenis.com/cara-berobat/ — bagian #jadwal #daftar #bawa #bayar #biaya #bpjs
 - Cek Mandiri 1 Menit: https://doktersarafdenis.com/cek-mandiri/ — edukasi awal untuk nyeri pinggang/leher, keluarga pasca-stroke, dan keluhan saraf lainnya; bukan diagnosis; ringkasan dapat dikirim ke WhatsApp praktik.
+- Manajemen nyeri dan dokter nyeri di Binjai, termasuk manajemen nyeri pasca-stroke: https://doktersarafdenis.com/layanan/manajemen-nyeri-panduan-usg-binjai/
 - Injeksi nyeri dengan panduan USG di Binjai: https://doktersarafdenis.com/layanan/injeksi-nyeri-panduan-usg-binjai/
 - Kontrol dan pemulihan pasca-stroke di Binjai: https://doktersarafdenis.com/layanan/kontrol-pasca-stroke-binjai/
 
@@ -68,6 +69,7 @@
 - https://doktersarafdenis.com/
 - https://doktersarafdenis.com/cara-berobat/
 - https://doktersarafdenis.com/cek-mandiri/
+- https://doktersarafdenis.com/layanan/manajemen-nyeri-panduan-usg-binjai/
 - https://doktersarafdenis.com/layanan/injeksi-nyeri-panduan-usg-binjai/
 - https://doktersarafdenis.com/layanan/kontrol-pasca-stroke-binjai/
 - https://doktersarafdenis.com/artikel/
