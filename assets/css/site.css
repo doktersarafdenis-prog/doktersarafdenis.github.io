@@ -721,7 +721,7 @@ fieldset.cek-q legend { padding: 0; }
     border-radius: var(--radius-photo);
 }
 .wa-kartu h2 { margin-bottom: 0.55rem; font-size: 28px; line-height: 1.25; }
-.wa-kartu .cek-note { margin-bottom: 0; }
+.wa-kartu .cek-note { margin-bottom: 0; padding-right: 3.6rem; }
 .wa-pratinjau {
     margin: 1.1rem 0;
     padding: 0.9rem 0 0.2rem;
@@ -761,8 +761,15 @@ fieldset.cek-q legend { padding: 0; }
     .hasil-wa-atas .btn { width: auto; }
 }
 
+@media (max-width: 899px) {
+    .biaya-card > p { padding-right: 3.6rem; }
+    .biaya-card > .btn { width: calc(100% - 3.6rem); }
+    .cta-chat p, .cta-chat h2 { padding-right: 3.6rem; }
+}
+
 @media (min-width: 900px) {
     :root { --gutter: 48px; --measure: 1248px; }
+    .wa-kartu .cek-note { padding-right: 0; }
     body { font-size: 17px; line-height: 1.5; }
     h1, .hero-title, .artikel-wrap h1, .cek-wrap h1 { font-size: 56px; line-height: 64px; }
     h2 { font-size: 34px; }
