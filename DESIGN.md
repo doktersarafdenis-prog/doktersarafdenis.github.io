@@ -5,10 +5,16 @@ Bahasa visual situs ini disebut **Presisi USG**: sederhana, tenang, rapi, dan mu
 ## Prinsip tampilan
 
 - Satu fokus per layar. Judul, kalimat pengantar, dan tombol utama harus terbaca tanpa menggulir jauh.
-- Tata letak tenang: ruang kosong cukup, garis pemisah tipis, dan sedikit elemen hias.
+- Tata letak tenang: kolom rata kiri, ruang kosong cukup, garis pemisah tipis, dan sedikit elemen hias.
 - Teks berukuran nyaman di HP. Kontras cukup, tautan jelas, dan tombol mudah ditekan.
 - Foto dan ikon mendukung isi. Mereka tidak menutupi judul atau ajakan WhatsApp.
 - Halaman layanan dan artikel mengikuti pola yang sama dengan beranda agar pasien tidak perlu belajar ulang.
+
+## Warna dan huruf
+
+- Latar `#F7F3EC`. Judul, tombol utama, dan panel jadwal `#1F3B5C`. Teks `#243646`.
+- Label, tautan, dan tombol yang menyebut WhatsApp memakai `#2E6B5A`. Garis tipis `#5E9C8A`. Pemisah `#E2D8CC`. Merah `#9E3333` hanya untuk tanda bahaya atau arahan IGD.
+- IBM Plex Sans untuk judul, kalimat, tombol, jadwal, dan biaya. IBM Plex Mono hanya untuk label pendek.
 
 ## Bahasa
 
