@@ -321,6 +321,29 @@ strong { font-weight: 600; }
 .intro-strip .btn { margin-top: 1rem; }
 .intro-strip-inner { display: flex; flex-direction: column; gap: 0.85rem; }
 
+.notice-igd { padding: 1.25rem 0 0; }
+.notice-igd p {
+    margin: 0;
+    padding: 0.9rem 1rem;
+    border: 1px solid #E4CACA;
+    border-left: 3px solid var(--danger);
+    border-radius: var(--radius-btn);
+    background: #FBF7F4;
+    color: var(--ink);
+}
+.kapan-list {
+    list-style: none;
+    margin: 0 0 1.1rem;
+    padding: 0;
+}
+.kapan-list li {
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--line);
+}
+.kapan-aksi { margin: 0.85rem 0 0; }
+.kapan-aksi .btn { width: 100%; }
+.instagram-note { margin: 0.75rem 0 0; }
+
 section { padding: 2.25rem 0; }
 .section-head { margin-bottom: 1.15rem; }
 .section-head p, .doctor-desc, .layanan-card p { color: var(--ink); }
@@ -799,6 +822,7 @@ fieldset.cek-q legend { padding: 0; }
     .hero-lead { font-size: 17px; line-height: 1.5; }
     .hero-cta { flex-direction: row; flex-wrap: wrap; align-items: center; }
     .hero-cta .btn, .hero-cta-row .btn { width: auto; }
+    .kapan-aksi .btn { width: auto; }
     .hero-cta-row { display: contents; }
     .jadwal-panel {
         display: grid;
