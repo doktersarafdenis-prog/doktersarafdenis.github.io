@@ -1,0 +1,18 @@
+.holiday-notice[hidden] {
+    display: none !important;
+}
+
+.holiday-notice {
+    background: #1F3B5C;
+    color: #F7F3EC;
+    font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    padding: 0.7rem 0;
+}
+
+.holiday-notice p {
+    width: min(1080px, calc(100% - 2.5rem));
+    margin: 0 auto;
+}
